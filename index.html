@@ -1,0 +1,2472 @@
+<!DOCTYPE html>
+<html lang="ko" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>아주르 프로밀리아 6성 장비 &amp; 스킬 도감</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans KR', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+    body {
+      background-color: #070d1a;
+      background-image:
+        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(56, 189, 248, 0.12), transparent 65%),
+        radial-gradient(ellipse 60% 35% at 90% 10%, rgba(129, 140, 248, 0.08), transparent 60%);
+      color: #e2e8f0;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b1222;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .modal-backdrop {
+      background-color: rgba(2, 6, 23, 0.82);
+      backdrop-filter: blur(6px);
+    }
+    @keyframes modalPop {
+      from { opacity: 0; transform: translateY(10px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-panel {
+      animation: modalPop 0.16s ease-out;
+    }
+    .glass-card {
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.84) 0%, rgba(11, 18, 34, 0.88) 100%);
+    }
+  </style>
+</head>
+<body class="min-h-screen font-sans antialiased selection:bg-sky-500/30 selection:text-sky-100">
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-slate-950/85 backdrop-blur-xl">
+    <div class="mx-auto max-w-7xl px-3 sm:px-6">
+      <!-- Top Row -->
+      <div class="flex flex-col gap-3 py-3 md:flex-row md:items-center md:justify-between">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-sky-400/30 bg-gradient-to-br from-sky-500/20 to-indigo-500/20 text-sky-300 shadow-inner">
+            <i data-lucide="sparkles" class="h-5 w-5"></i>
+          </div>
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="truncate text-base font-bold tracking-tight text-slate-50 sm:text-lg">
+                아주르 프로밀리아 6성 장비 &amp; 스킬 도감
+              </h1>
+              <span class="rounded-full border border-emerald-400/35 bg-emerald-500/10 px-2 py-0.5 text-[11px] font-semibold text-emerald-300">
+                완전판 DB
+              </span>
+            </div>
+            <p class="mt-0.5 truncate text-xs text-slate-400">
+              역할군·속성별 4부위 추천 조합 · 6성 장비 96종 · 장비 스킬 23종 전 레벨 실측 데이터
+            </p>
+          </div>
+        </div>
+
+        <!-- Compact Status Counters -->
+        <div class="flex flex-wrap items-center gap-1.5 text-xs tabular-nums">
+          <div class="flex items-center gap-1.5 rounded-lg border border-slate-800/90 bg-slate-900/80 px-2.5 py-1.5">
+            <span class="text-slate-400">장비</span>
+            <span class="font-bold text-sky-400">96</span>
+          </div>
+          <div class="flex items-center gap-1.5 rounded-lg border border-slate-800/90 bg-slate-900/80 px-2.5 py-1.5">
+            <span class="text-slate-400">무기</span>
+            <span class="font-bold text-slate-100">16</span>
+          </div>
+          <div class="flex items-center gap-1.5 rounded-lg border border-slate-800/90 bg-slate-900/80 px-2.5 py-1.5">
+            <span class="text-slate-400">세트</span>
+            <span class="font-bold text-slate-100">10</span>
+          </div>
+          <div class="flex items-center gap-1.5 rounded-lg border border-slate-800/90 bg-slate-900/80 px-2.5 py-1.5">
+            <span class="text-slate-400">스킬</span>
+            <span class="font-bold text-emerald-400">23</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Segmented Pill Navigation Tabs -->
+      <nav class="no-scrollbar flex items-center gap-1.5 overflow-x-auto pb-2.5" aria-label="메인 탭">
+        <button data-tab="recommend" class="tab-btn inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-sky-400/50 bg-sky-500/15 px-3.5 py-2 text-xs sm:text-sm font-semibold text-sky-300 shadow-sm transition">
+          <i data-lucide="compass" class="h-4 w-4"></i>
+          <span>타입별 추천 장비</span>
+        </button>
+        <button data-tab="equip" class="tab-btn inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-transparent px-3.5 py-2 text-xs sm:text-sm font-medium text-slate-400 transition hover:bg-slate-800/70 hover:text-slate-200">
+          <i data-lucide="shield" class="h-4 w-4"></i>
+          <span>장비 도감</span>
+          <span class="rounded-md bg-slate-800/90 px-1.5 py-0.5 text-[11px] tabular-nums opacity-85">96</span>
+        </button>
+        <button data-tab="sets" class="tab-btn inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-transparent px-3.5 py-2 text-xs sm:text-sm font-medium text-slate-400 transition hover:bg-slate-800/70 hover:text-slate-200">
+          <i data-lucide="layers" class="h-4 w-4"></i>
+          <span>세트 현황</span>
+          <span class="rounded-md bg-slate-800/90 px-1.5 py-0.5 text-[11px] tabular-nums opacity-85">10</span>
+        </button>
+        <button data-tab="skills" class="tab-btn inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-transparent px-3.5 py-2 text-xs sm:text-sm font-medium text-slate-400 transition hover:bg-slate-800/70 hover:text-slate-200">
+          <i data-lucide="book-open" class="h-4 w-4"></i>
+          <span>스킬 도감</span>
+          <span class="rounded-md bg-slate-800/90 px-1.5 py-0.5 text-[11px] tabular-nums opacity-85">23</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="mx-auto max-w-7xl px-3 py-5 sm:px-6 pb-16">
+
+    <!-- ==================== TAB 1: 타입별 추천 장비 ==================== -->
+    <section id="tab-recommend" class="tab-panel space-y-5">
+      <!-- Role Selector Cards -->
+      <div id="role-selector-container" class="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-5"></div>
+
+      <!-- Element & Star Preview Controls -->
+      <div class="glass-card rounded-2xl border border-slate-800/90 p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <i data-lucide="flame" class="h-4 w-4 text-sky-400"></i>
+            <span class="text-xs font-semibold text-slate-200">
+              캐릭터 속성 선택
+            </span>
+            <span class="hidden sm:inline text-xs text-slate-400">
+              — 속성 선택 시 4부위 풀세팅 조합과 일치 무기를 최상단에 강조합니다
+            </span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="rec-el-reset" type="button" class="hidden inline-flex items-center gap-1 rounded-md border border-sky-500/30 bg-sky-500/10 px-2 py-1 text-[11px] font-semibold text-sky-300 transition hover:bg-sky-500/20">
+              <i data-lucide="rotate-ccw" class="h-3 w-3"></i>
+              <span>전체 속성</span>
+            </button>
+          </div>
+        </div>
+        <div id="rec-element-chips" class="flex flex-wrap gap-1.5"></div>
+      </div>
+
+      <!-- Dynamic Role Recommendation Content -->
+      <div id="role-recommend-content" class="space-y-6"></div>
+    </section>
+
+    <!-- ==================== TAB 2: 장비 도감 ==================== -->
+    <section id="tab-equip" class="tab-panel hidden space-y-4">
+      <!-- Search & Filter Panel -->
+      <div class="glass-card rounded-2xl border border-slate-800/90 p-4 space-y-3.5">
+        <div class="flex flex-col gap-2.5 lg:flex-row lg:items-center">
+          <!-- Search Input -->
+          <div class="relative flex-1">
+            <i data-lucide="search" class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500"></i>
+            <input
+              id="equip-search"
+              type="text"
+              placeholder="장비명, 세트명, 주옵션, 스킬명, 추천 타입 통합 검색..."
+              class="w-full rounded-xl border border-slate-700/80 bg-slate-950/90 pl-10 pr-9 py-2.5 text-sm text-slate-100 placeholder-slate-500 transition focus:border-sky-500 focus:outline-none focus:ring-1 focus:ring-sky-500"
+            />
+            <button id="equip-search-clear" type="button" aria-label="검색어 지우기" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-1 text-slate-400 hover:bg-slate-800 hover:text-slate-200">
+              <i data-lucide="x" class="h-4 w-4"></i>
+            </button>
+          </div>
+
+          <!-- Sort, View Toggle & Reset -->
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="equip-sort" aria-label="정렬 기준" class="rounded-xl border border-slate-700/80 bg-slate-950 px-3 py-2 text-xs font-medium text-slate-200 focus:border-sky-500 focus:outline-none">
+              <option value="default">기본 정렬</option>
+              <option value="name">이름순 (가나다)</option>
+              <option value="set">세트명순</option>
+              <option value="skills">스킬 수 많은순</option>
+            </select>
+
+            <div class="inline-flex rounded-xl border border-slate-700/80 bg-slate-950 p-0.5 text-xs">
+              <button id="view-card-btn" type="button" class="inline-flex items-center gap-1 rounded-lg bg-sky-500/20 px-3 py-1.5 font-semibold text-sky-300 transition">
+                <i data-lucide="layout-grid" class="h-3.5 w-3.5"></i>
+                <span>카드</span>
+              </button>
+              <button id="view-table-btn" type="button" class="inline-flex items-center gap-1 rounded-lg px-3 py-1.5 font-medium text-slate-400 transition hover:text-slate-200">
+                <i data-lucide="table-2" class="h-3.5 w-3.5"></i>
+                <span>표</span>
+              </button>
+            </div>
+
+            <button id="equip-reset-btn" type="button" class="inline-flex items-center gap-1 rounded-xl border border-slate-700/80 bg-slate-800/80 px-3 py-2 text-xs font-medium text-slate-300 transition hover:bg-slate-700 hover:text-white">
+              <i data-lucide="rotate-ccw" class="h-3.5 w-3.5"></i>
+              <span>초기화</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Dropdown Filters -->
+        <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5">
+          <div>
+            <label for="filter-role" class="mb-1 block text-[11px] font-medium text-slate-400">추천 타입</label>
+            <select id="filter-role" class="w-full rounded-xl border border-slate-700/80 bg-slate-950 px-2.5 py-2 text-xs text-slate-200 focus:border-sky-500 focus:outline-none">
+              <option value="">전체 타입</option>
+              <option value="폭발 딜러">폭발 딜러</option>
+              <option value="초월 딜러">초월 딜러</option>
+              <option value="격파">격파</option>
+              <option value="증폭">증폭</option>
+              <option value="치유">치유</option>
+            </select>
+          </div>
+          <div>
+            <label for="filter-slot" class="mb-1 block text-[11px] font-medium text-slate-400">부위</label>
+            <select id="filter-slot" class="w-full rounded-xl border border-slate-700/80 bg-slate-950 px-2.5 py-2 text-xs text-slate-200 focus:border-sky-500 focus:outline-none">
+              <option value="">전체 부위</option>
+              <option value="무기">무기 (16)</option>
+              <option value="상의">상의 (10)</option>
+              <option value="하의">하의 (10)</option>
+              <option value="머리·목">머리·목 (30)</option>
+              <option value="손">손 (30)</option>
+            </select>
+          </div>
+          <div>
+            <label for="filter-element" class="mb-1 block text-[11px] font-medium text-slate-400">속성</label>
+            <select id="filter-element" class="w-full rounded-xl border border-slate-700/80 bg-slate-950 px-2.5 py-2 text-xs text-slate-200 focus:border-sky-500 focus:outline-none">
+              <option value="">전체 속성</option>
+            </select>
+          </div>
+          <div>
+            <label for="filter-set" class="mb-1 block text-[11px] font-medium text-slate-400">세트</label>
+            <select id="filter-set" class="w-full rounded-xl border border-slate-700/80 bg-slate-950 px-2.5 py-2 text-xs text-slate-200 focus:border-sky-500 focus:outline-none">
+              <option value="">전체 세트</option>
+              <option value="없음">세트 없음 (무기)</option>
+            </select>
+          </div>
+          <div class="col-span-2 sm:col-span-1">
+            <label for="filter-stat" class="mb-1 block text-[11px] font-medium text-slate-400">주옵션</label>
+            <select id="filter-stat" class="w-full rounded-xl border border-slate-700/80 bg-slate-950 px-2.5 py-2 text-xs text-slate-200 focus:border-sky-500 focus:outline-none">
+              <option value="">전체 주옵션</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Collapsible Multi-select Skill Filter -->
+        <div class="border-t border-slate-800/80 pt-3">
+          <button id="toggle-skill-filter" type="button" class="flex w-full items-center justify-between text-left">
+            <div class="flex items-center gap-2">
+              <span class="text-[11px] font-semibold text-slate-300">보유 스킬 필터</span>
+              <span class="text-[11px] text-slate-500">(복수 선택 시 모두 보유한 장비 표시)</span>
+              <span id="selected-skill-count" class="rounded-full bg-sky-500/20 px-2 py-0.5 text-[10px] font-bold text-sky-300 hidden"></span>
+            </div>
+            <span id="toggle-skill-label" class="inline-flex items-center gap-1 text-[11px] font-medium text-slate-400 hover:text-slate-200">
+              <span>접기</span>
+              <i data-lucide="chevron-up" class="h-3.5 w-3.5"></i>
+            </span>
+          </button>
+          <div id="skill-filter-chips" class="mt-2.5 flex flex-wrap gap-1.5"></div>
+        </div>
+      </div>
+
+      <!-- Active Filter Pills & Result Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+        <div class="flex flex-wrap items-center gap-2 text-xs text-slate-400">
+          <span>검색 결과 <strong id="equip-count" class="text-slate-100 tabular-nums">96</strong>종</span>
+          <div id="active-filter-pills" class="flex flex-wrap items-center gap-1.5"></div>
+        </div>
+        <div class="hidden md:block text-[11px] text-slate-500">
+          장비 클릭 시 상세 모달 · 스킬 배지 클릭 시 전 레벨 수치표
+        </div>
+      </div>
+
+      <!-- Equipment List Container -->
+      <div id="equip-list-container"></div>
+    </section>
+
+    <!-- ==================== TAB 3: 세트 현황 ==================== -->
+    <section id="tab-sets" class="tab-panel hidden space-y-5">
+      <!-- Quick Jump & Role Filter Bar -->
+      <div class="glass-card rounded-2xl border border-slate-800/90 p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold text-slate-100">세트별 효과 및 소속 장비 (10세트 · 80종)</h2>
+            <p class="text-xs text-slate-400">역할군으로 걸러보거나 세트 칩을 눌러 바로 이동할 수 있습니다.</p>
+          </div>
+          <div id="sets-role-filter" class="flex flex-wrap gap-1.5 text-xs"></div>
+        </div>
+        <div id="sets-jump-chips" class="flex flex-wrap gap-1.5 border-t border-slate-800/80 pt-3"></div>
+      </div>
+
+      <!-- 10 Sets Detailed Sections -->
+      <div id="sets-detail-container" class="space-y-4"></div>
+
+      <!-- Weapon 16 Summary Table -->
+      <div id="section-weapons-summary" class="glass-card rounded-2xl border border-slate-800/90 p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-slate-100">무기 16종 속성 · 추천 타입 요약표</h2>
+            <p class="text-xs text-slate-400">세트 효과가 없는 6성 무기 16종의 속성, 무기 유형, 주옵션 및 추천 타입 요약입니다.</p>
+          </div>
+          <span class="rounded-lg border border-slate-800 bg-slate-950 px-2.5 py-1 text-xs font-semibold text-sky-300 tabular-nums">총 16종</span>
+        </div>
+        <div id="weapon-summary-container" class="overflow-x-auto"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: 스킬 도감 ==================== -->
+    <section id="tab-skills" class="tab-panel hidden space-y-4">
+      <div class="glass-card rounded-2xl border border-slate-800/90 p-4">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div class="relative w-full sm:max-w-md">
+            <i data-lucide="search" class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500"></i>
+            <input
+              id="skill-search"
+              type="text"
+              placeholder="스킬명, 효과 설명, 수치 검색..."
+              class="w-full rounded-xl border border-slate-700/80 bg-slate-950 pl-10 pr-3.5 py-2 text-sm text-slate-100 placeholder-slate-500 focus:border-sky-500 focus:outline-none focus:ring-1 focus:ring-sky-500"
+            />
+          </div>
+          <div class="flex flex-wrap gap-1.5 text-xs">
+            <button data-grade="" class="skill-grade-btn rounded-xl border border-sky-500/50 bg-sky-500/20 px-3 py-1.5 font-semibold text-sky-300 transition">
+              전체 (23)
+            </button>
+            <button data-grade="blue" class="skill-grade-btn inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-950 px-3 py-1.5 font-medium text-slate-300 transition hover:border-sky-500/40">
+              <span class="h-2 w-2 rounded-full bg-sky-400"></span>파랑 (10)
+            </button>
+            <button data-grade="purple" class="skill-grade-btn inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-950 px-3 py-1.5 font-medium text-slate-300 transition hover:border-purple-500/40">
+              <span class="h-2 w-2 rounded-full bg-purple-400"></span>보라 (11)
+            </button>
+            <button data-grade="gold" class="skill-grade-btn inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-950 px-3 py-1.5 font-medium text-slate-300 transition hover:border-amber-500/40">
+              <span class="h-2 w-2 rounded-full bg-amber-400"></span>노랑 (2)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="skills-list-container" class="grid grid-cols-1 gap-4 lg:grid-cols-2"></div>
+    </section>
+
+  </main>
+
+  <!-- Scroll to Top Button -->
+  <button id="scroll-top-btn" type="button" aria-label="맨 위로 이동" class="fixed bottom-5 right-5 z-40 hidden h-10 w-10 items-center justify-center rounded-full border border-slate-700 bg-slate-900/95 text-slate-200 shadow-lg backdrop-blur transition hover:border-sky-400 hover:text-sky-300">
+    <i data-lucide="arrow-up" class="h-4 w-4"></i>
+  </button>
+
+  <!-- ==================== EQUIPMENT DETAIL MODAL ==================== -->
+  <div id="equip-modal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6">
+    <div class="modal-panel relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-slate-700/90 bg-slate-900 shadow-2xl">
+      <div class="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-slate-800 bg-slate-900/95 px-5 py-4 backdrop-blur">
+        <div id="equip-modal-header" class="flex flex-wrap items-center gap-2"></div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="equip-modal-back" type="button" class="hidden inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1.5 text-xs font-medium text-slate-300 hover:bg-slate-700 hover:text-white">
+            <i data-lucide="arrow-left" class="h-3.5 w-3.5"></i>
+            <span>이전</span>
+          </button>
+          <button id="equip-modal-close" type="button" class="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1.5 text-xs font-semibold text-slate-300 hover:bg-slate-700 hover:text-white">
+            <i data-lucide="x" class="h-3.5 w-3.5"></i>
+            <span>닫기</span>
+          </button>
+        </div>
+      </div>
+      <div id="equip-modal-body" class="p-5 space-y-5"></div>
+    </div>
+  </div>
+
+  <!-- ==================== SKILL DETAIL MODAL ==================== -->
+  <div id="skill-modal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6">
+    <div class="modal-panel relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-slate-700/90 bg-slate-900 shadow-2xl">
+      <div class="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-slate-800 bg-slate-900/95 px-5 py-4 backdrop-blur">
+        <div id="skill-modal-header" class="flex flex-wrap items-center gap-2"></div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="skill-modal-back" type="button" class="hidden inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1.5 text-xs font-medium text-slate-300 hover:bg-slate-700 hover:text-white">
+            <i data-lucide="arrow-left" class="h-3.5 w-3.5"></i>
+            <span>이전</span>
+          </button>
+          <button id="skill-modal-close" type="button" class="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1.5 text-xs font-semibold text-slate-300 hover:bg-slate-700 hover:text-white">
+            <i data-lucide="x" class="h-3.5 w-3.5"></i>
+            <span>닫기</span>
+          </button>
+        </div>
+      </div>
+      <div id="skill-modal-body" class="p-5 space-y-5"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. ROLE RECOMMENDATIONS & EXACT VERBATIM DATA
+    // =========================================================================
+
+    const ROLES = [
+      {
+        id: '폭발 딜러',
+        icon: 'zap',
+        subtitle: '치명타 · 공격력 메인딜',
+        desc: '치명타율과 치명타 피해, 높은 공격력 계수를 바탕으로 강력한 화력을 투사하는 메인 딜러 타입입니다.',
+        badgeCls: 'bg-rose-500/15 text-rose-300 border-rose-500/40',
+        activeBorder: 'border-rose-400/80 bg-gradient-to-br from-rose-500/15 to-slate-900/90 ring-1 ring-rose-400/30',
+        accentText: 'text-rose-300',
+        sets: [
+          {
+            name: '숨겨진 칼날',
+            tier: '핵심',
+            reason: '치명타 지속·폭발 메인딜 — 치명타 피해 최대 10중첩(+35%)으로 장기전 및 연속 치명타 화력 극대화',
+          },
+          {
+            name: '고양된 순례',
+            tier: '핵심',
+            reason: '교체·브레이크 극딜 — 교체 등장 및 아머 파괴 적 명중 시 공격력 대폭 증가로 폭딜 타이밍 최적화',
+          },
+        ],
+        weapons: ['새벽을 여는 빛', '흑야의 꽃', '광야의 태양', '허공', '조수의 소리', '자연의 절단'],
+        skills: ['내력 관통', '내력 관통 피해', '내력 관통·기세 누적', '별의 움직임·내력 관통', '사투', '절체절명', '맹공', '기세 누적'],
+      },
+      {
+        id: '초월 딜러',
+        icon: 'orbit',
+        subtitle: '초월 반응 · 각인 딜러',
+        desc: '초월 강도와 초월 치명타율, 각인 소모 및 방어 관통을 활용해 초월 반응 피해를 극대화하는 딜러 타입입니다.',
+        badgeCls: 'bg-violet-500/15 text-violet-300 border-violet-500/40',
+        activeBorder: 'border-violet-400/80 bg-gradient-to-br from-violet-500/15 to-slate-900/90 ring-1 ring-violet-400/30',
+        accentText: 'text-violet-300',
+        sets: [
+          {
+            name: '창공의 협주',
+            tier: '핵심',
+            reason: '각인 소모 초월 메인딜 — 초월 강도 +120pt와 각인 소모 시 초월 피해 최대 3중첩(+24%) 제공',
+          },
+          {
+            name: '별과 달의 소리',
+            tier: '핵심',
+            reason: '교체·방어 관통 초월 딜러 — 초월 치명타율과 교체 시 초월 강도 +16%, 방어 관통 +8%로 고방어 적 대응',
+          },
+        ],
+        weapons: ['무광의 속삭임', '영원한 서리', '뇌극', '풍운의 노래', '불멸의 불꽃', '흠 없는 중검'],
+        skills: ['초월 강도', '초월 치명타율', '초월·강공의 칼날', '별의 움직임·초월', '악의 침식', '스트라이크·피해 증가', '관통·피해 증가'],
+      },
+      {
+        id: '격파',
+        icon: 'hammer',
+        subtitle: '브레이커 / 아머 파괴',
+        desc: '적의 강인성과 아머를 빠르게 파괴하고, 브레이크 취약성 디버프나 파티 피해 증가 버프를 제공하는 타입입니다.',
+        badgeCls: 'bg-amber-500/15 text-amber-300 border-amber-500/40',
+        activeBorder: 'border-amber-400/80 bg-gradient-to-br from-amber-500/15 to-slate-900/90 ring-1 ring-amber-400/30',
+        accentText: 'text-amber-300',
+        sets: [
+          {
+            name: '파쇄의 칼날',
+            tier: '핵심',
+            reason: '평타·강공 파티 피증 버프형 — 아머 파괴 효율과 함께 파티 전원 피해 최대 6중첩(+15%) 부여',
+          },
+          {
+            name: '틈새의 그림자',
+            tier: '핵심',
+            reason: '액티브·강공 아머 파괴 취약성 특화형 — 적의 아머 파괴 취약성 +35%로 브레이크 속도 극대화',
+          },
+        ],
+        weapons: ['절단의 벼락', '광휘의 균열', '불멸의 불꽃', '흠 없는 중검', '광야의 태양', '풍운의 노래'],
+        skills: ['맹공', '기세 누적', '내력 관통', '별의 움직임·내력 관통', '패기 폭발', '스트라이크·피해 증가', '관통·피해 증가'],
+      },
+      {
+        id: '증폭',
+        icon: 'trending-up',
+        subtitle: '파티 버프 · 순환 서포터',
+        desc: '액티브·궁극 스킬 시전을 통해 파티 전원의 속성 피해, 초월 피해, 궁극 에너지 회복 속도를 끌어올리는 서포터 타입입니다.',
+        badgeCls: 'bg-sky-500/15 text-sky-300 border-sky-500/40',
+        activeBorder: 'border-sky-400/80 bg-gradient-to-br from-sky-500/15 to-slate-900/90 ring-1 ring-sky-400/30',
+        accentText: 'text-sky-300',
+        sets: [
+          {
+            name: '방랑의 칼날',
+            tier: '핵심',
+            reason: '액티브 시전 시 파티 전원 모든 속성 피해 +25% (30초) — 범용 속성 피해 증폭 서포터 핵심 세트',
+          },
+          {
+            name: '돌격의 패기',
+            tier: '핵심',
+            reason: '궁극기 시전 시 파티 전원 초월 피해 +20% (30초) — 초월 딜러 조합 전용 증폭 서포터 세트',
+          },
+          {
+            name: '재연주의 장',
+            tier: '핵심',
+            reason: '액티브 시전 시 파티 전원 궁극 에너지 회복 속도 +20% (30초) — 파티 궁극기 순환 서포터 핵심 세트',
+          },
+          {
+            name: '자비로운 치유',
+            tier: '호환',
+            reason: '회복 스킬을 보유한 증폭 캐릭터가 파티 치료와 공격력 +15% 버프를 동시에 챙길 때 호환 가능',
+          },
+        ],
+        weapons: ['고목의 계시', '조수의 성서', '광휘의 균열', '절단의 벼락', '불멸의 불꽃', '흠 없는 중검'],
+        skills: ['에너지 응집', '급변', '기세 누적', '맹공', '생기', '강체', '굳건한 방어'],
+      },
+      {
+        id: '치유',
+        icon: 'heart-pulse',
+        subtitle: '힐러 / 생존 · 공격력 버프',
+        desc: '파티의 생존을 책임지며 치료 보너스, 쿨타임 감소, 에너지 회복으로 안정적인 힐링과 공격력 버프를 제공합니다.',
+        badgeCls: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40',
+        activeBorder: 'border-emerald-400/80 bg-gradient-to-br from-emerald-500/15 to-slate-900/90 ring-1 ring-emerald-400/30',
+        accentText: 'text-emerald-300',
+        sets: [
+          {
+            name: '자비로운 치유',
+            tier: '핵심',
+            reason: '치료 보너스 +20% 및 치료 시 대상 공격력 +15% (30초) — 힐러 전용 종결 세트',
+          },
+          {
+            name: '재연주의 장',
+            tier: '호환',
+            reason: '궁극기 힐 회전율 및 파티 전체 궁극 에너지 배터리 역할을 중시할 때 호환 세트로 활용',
+          },
+        ],
+        weapons: ['고목의 계시', '조수의 성서', '광휘의 균열'],
+        skills: ['생기', '강체', '굳건한 방어', '견고한 자태', '에너지 응집', '급변', '패기 폭발'],
+      },
+    ];
+
+    const ROLE_MAP = Object.fromEntries(ROLES.map((r) => [r.id, r]));
+
+    const SETS = [
+      {
+        name: '숨겨진 칼날',
+        roles: ['폭발 딜러'],
+        compatRoles: [],
+        set2: '치명타율 +8%',
+        set4: '착용자가 치명타 피해를 입힐 경우 자신의 치명타 피해 +3.5% (15초 지속, 10회 중첩 가능)',
+      },
+      {
+        name: '고양된 순례',
+        roles: ['폭발 딜러'],
+        compatRoles: [],
+        set2: '공격력 +10%',
+        set4: '착용자 교체 등장 시 자신의 공격력 +12% (30초 지속), 착용자가 아머가 파괴된 적 명중 시 자신의 공격력 +8% (15초 지속)',
+      },
+      {
+        name: '창공의 협주',
+        roles: ['초월 딜러'],
+        compatRoles: [],
+        set2: '초월 강도 +120pt',
+        set4: '착용자가 각인 소모 시 자신의 초월 피해 +8% (15초 지속, 최대 3회 중첩 가능)',
+      },
+      {
+        name: '별과 달의 소리',
+        roles: ['초월 딜러'],
+        compatRoles: [],
+        set2: '초월 치명타율 +8%',
+        set4: '착용자 교체 등장 시 자신의 초월 강도 +16% (30초 지속), 착용자가 초월 피해를 입히면 자신의 방어 관통 +8% (15초 지속)',
+      },
+      {
+        name: '파쇄의 칼날',
+        roles: ['격파'],
+        compatRoles: [],
+        set2: '아머 파괴 효율 +15%',
+        set4: '착용자가 일반 공격이나 강공 시전 시 파티 전원이 입히는 피해 +2.5% (30초 지속, 최대 6회 중첩 가능)',
+      },
+      {
+        name: '틈새의 그림자',
+        roles: ['격파'],
+        compatRoles: [],
+        set2: '아머 파괴 효율 +15%',
+        set4: '착용자가 액티브 스킬과 강공으로 적 명중 시 적의 아머 파괴 취약성 +35% (30초 지속)',
+      },
+      {
+        name: '방랑의 칼날',
+        roles: ['증폭'],
+        compatRoles: [],
+        set2: '공격력 +10%',
+        set4: '착용자가 액티브 스킬 시전 시 파티 전원의 모든 속성 피해 +25% (30초 지속)',
+      },
+      {
+        name: '돌격의 패기',
+        roles: ['증폭'],
+        compatRoles: [],
+        set2: '초월 강도 +120pt',
+        set4: '착용자가 궁극 스킬 시전 시 파티 전원의 초월 피해 +20% (30초 지속)',
+      },
+      {
+        name: '재연주의 장',
+        roles: ['증폭'],
+        compatRoles: ['치유'],
+        set2: '에너지 회복 증폭 +10%',
+        set4: '착용자가 액티브 스킬 시전 시 파티 전원의 궁극 에너지 회복 속도 +20% (30초 지속)',
+      },
+      {
+        name: '자비로운 치유',
+        roles: ['치유'],
+        compatRoles: ['증폭'],
+        set2: '치료 보너스 +20%',
+        set4: '착용자가 치료 시전 시 치료를 받는 캐릭터의 공격력 +15% (30초 지속)',
+      },
+    ];
+
+    const SET_MAP = Object.fromEntries(SETS.map((s) => [s.name, s]));
+
+    // 96 Equipment (Exact Verbatim Data)
+    const RAW_EQUIP = [
+      // [무기 16종 — 세트: 없음]
+      ['새벽을 여는 빛', '무기', '스태프', '빛', '없음', '빛 속성 피해 증폭', '공격력', ['폭발 딜러'], [[0,'내력 관통',2],[1,'별의 움직임·내력 관통',1],[4,'예리한 수비',2]]],
+      ['흑야의 꽃', '무기', '스태프', '어둠', '없음', '어둠 속성 피해 증폭', '공격력', ['폭발 딜러'], [[0,'맹공',2],[1,'예리한 수비',1],[4,'내력 관통',2],[6,'내력 관통·기세 누적',1]]],
+      ['광야의 태양', '무기', '대태도', '불', '없음', '불 속성 피해 증폭', '공격력', ['폭발 딜러','격파'], [[0,'맹공',2],[1,'관통·피해 증가',1],[4,'내력 관통',2]]],
+      ['허공', '무기', '장검', '얼음', '없음', '얼음 속성 피해 증폭', '공격력', ['폭발 딜러'], [[0,'내력 관통',2],[1,'별의 움직임·내력 관통',1],[4,'예리한 수비',2]]],
+      ['조수의 소리', '무기', '스태프', '물', '없음', '물 속성 피해 증폭', '공격력', ['폭발 딜러'], [[0,'생기',2],[1,'사투',1],[2,'절체절명',1]]],
+      ['자연의 절단', '무기', '스태프', '땅', '없음', '땅 속성 피해 증폭', '공격력', ['폭발 딜러'], [[0,'맹공',2],[1,'사투',1],[2,'절체절명',1]]],
+      ['무광의 속삭임', '무기', '단검', '어둠', '없음', '어둠 속성 피해 증폭', '초월 강도', ['초월 딜러'], [[0,'초월 강도',2],[2,'초월 치명타율',1],[4,'기세 누적',1]]],
+      ['영원한 서리', '무기', '스태프', '얼음', '없음', '얼음 속성 피해 증폭', '초월 강도', ['초월 딜러'], [[0,'초월 강도',2],[2,'초월 치명타율',1],[4,'절체절명',1]]],
+      ['뇌극', '무기', '검', '번개', '없음', '번개 속성 피해 증폭', '초월 강도', ['초월 딜러'], [[0,'초월 강도',2],[1,'기세 누적',1],[4,'스트라이크·피해 증가',2]]],
+      ['풍운의 노래', '무기', '대도', '바람', '없음', '바람 속성 피해 증폭', '공격력', ['초월 딜러','격파'], [[0,'초월 강도',2],[1,'기세 누적',1],[3,'스트라이크·피해 증가',1],[4,'관통·피해 증가',2]]],
+      ['불멸의 불꽃', '무기', '쌍도', '불', '없음', '불 속성 피해 증폭', '에너지 회복 증폭', ['초월 딜러','증폭','격파'], [[0,'맹공',2],[1,'급변',1],[3,'굳건한 방어',2],[4,'초월 강도',3],[6,'스트라이크·피해 증가',1]]],
+      ['흠 없는 중검', '무기', '중검', '무속성', '없음', '무속성 피해 증폭', '에너지 회복 증폭', ['초월 딜러','증폭','격파'], [[0,'맹공',2],[1,'급변',1],[3,'굳건한 방어',2],[4,'초월 강도',3],[6,'스트라이크·피해 증가',1]]],
+      ['고목의 계시', '무기', '고서', '나무', '없음', '나무 속성 피해 증폭', '에너지 회복 증폭', ['증폭','치유'], [[0,'강체',2],[2,'생기',1],[4,'급변',1]]],
+      ['조수의 성서', '무기', '고서', '물', '없음', '물 속성 피해 증폭', '에너지 회복 증폭', ['증폭','치유'], [[0,'강체',2],[1,'기세 누적',1],[2,'굳건한 방어',1],[4,'패기 폭발',2]]],
+      ['광휘의 균열', '무기', '대검', '빛', '없음', '빛 속성 피해 증폭', '에너지 회복 증폭', ['증폭','격파','치유'], [[0,'기세 누적',2],[1,'맹공',1],[3,'에너지 응집',1],[5,'초월 치명타율',2]]],
+      ['절단의 벼락', '무기', '스태프', '번개', '없음', '번개 속성 피해 증폭', '에너지 회복 증폭', ['격파','증폭'], [[0,'맹공',2],[1,'기세 누적',1],[2,'내력 관통',1]]],
+
+      // [돌격의 패기 14종]
+      ['규율의 시', '상의', '망토', '공용', '돌격의 패기', 'HP', '없음', ['증폭'], [[0,'굳건한 방어',2],[1,'견고한 자태',1],[2,'강체',2],[4,'기세 누적',2]]],
+      ['규율의 음', '하의', '신발', '공용', '돌격의 패기', '방어', '없음', ['증폭'], [[0,'굳건한 방어',2],[1,'기세 누적',1],[2,'맹공',1],[3,'견고한 자태',1],[5,'강체',2]]],
+      ['날카로운 마음', '머리·목', '귀걸이', '무속성', '돌격의 패기', '무속성 피해 증폭', '공격력', ['증폭'], [[0,'견고한 자태',2],[1,'굳건한 방어',1],[2,'강체',1],[4,'맹공',2]]],
+      ['숲과 바람의 맹약', '머리·목', '머리장식', '바람', '돌격의 패기', '바람 속성 피해 증폭', '공격력', ['증폭'], [[0,'강체',2],[1,'견고한 자태',1],[2,'굳건한 방어',1],[4,'맹공',2]]],
+      ['빛의 송가', '머리·목', '목걸이', '빛', '돌격의 패기', '빛 속성 피해 증폭', '공격력', ['증폭'], [[0,'굳건한 방어',2],[1,'견고한 자태',1],[2,'관통·피해 증가',1],[4,'에너지 응집',1]]],
+      ['창공의 화염', '머리·목', '머리장식', '불', '돌격의 패기', '불 속성 피해 증폭', '공격력', ['증폭'], [[0,'강체',2],[1,'견고한 자태',1],[2,'굳건한 방어',1],[4,'에너지 응집',1]]],
+      ['서리꽃', '머리·목', '귀걸이', '얼음', '돌격의 패기', '얼음 속성 피해 증폭', '공격력', ['증폭'], [[0,'견고한 자태',2],[1,'굳건한 방어',1],[2,'강체',1],[4,'맹공',2]]],
+      ['균열', '머리·목', '귀걸이', '번개', '돌격의 패기', '번개 속성 피해 증폭', '공격력', ['증폭'], [[0,'강체',2],[1,'견고한 자태',1],[2,'굳건한 방어',1],[4,'에너지 응집',1]]],
+      ['용맹한 수호', '손', '반지', '무속성', '돌격의 패기', '무속성 피해 증폭', '에너지 회복 증폭', ['증폭'], [[0,'굳건한 방어',2],[1,'맹공',1],[2,'에너지 응집',1],[4,'기세 누적',2]]],
+      ['숲의 기원', '손', '팔찌', '바람', '돌격의 패기', '바람 속성 피해 증폭', '에너지 회복 증폭', ['증폭'], [[0,'굳건한 방어',2],[1,'기세 누적',1],[2,'에너지 응집',1]]],
+      ['빛의 기도', '손', '반지', '빛', '돌격의 패기', '빛 속성 피해 증폭', '에너지 회복 증폭', ['증폭'], [[0,'기세 누적',2],[1,'굳건한 방어',2],[2,'관통·피해 증가',1]]],
+      ['천궁의 작열', '손', '팔찌', '불', '돌격의 패기', '불 속성 피해 증폭', '에너지 회복 증폭', ['증폭'], [[0,'굳건한 방어',2],[1,'기세 누적',1],[2,'에너지 응집',1]]],
+      ['잔설의 결정', '손', '반지', '얼음', '돌격의 패기', '얼음 속성 피해 증폭', '에너지 회복 증폭', ['증폭'], [[0,'굳건한 방어',2],[1,'맹공',1],[2,'에너지 응집',1],[4,'기세 누적',2]]],
+      ['부서진 별', '손', '팔찌', '번개', '돌격의 패기', '번개 속성 피해 증폭', '에너지 회복 증폭', ['증폭'], [[0,'굳건한 방어',2],[1,'기세 누적',1],[2,'에너지 응집',1]]],
+
+      // [방랑의 칼날 6종]
+      ['전장의 바람', '상의', '갑옷', '공용', '방랑의 칼날', 'HP', '없음', ['증폭'], [[0,'강체',2],[1,'견고한 자태',1],[2,'패기 폭발',1]]],
+      ['전의의 흔적', '하의', '신발', '공용', '방랑의 칼날', '방어', '없음', ['증폭'], [[0,'기세 누적',2],[1,'강체',1],[2,'맹공',1],[4,'패기 폭발',1]]],
+      ['산악의 인장', '머리·목', '목걸이', '땅', '방랑의 칼날', '땅 속성 피해 증폭', '방어(%)', ['증폭'], [[0,'기세 누적',2],[1,'맹공',2],[3,'급변',1],[4,'에너지 응집',2]]],
+      ['격렬한 파도', '머리·목', '목걸이', '물', '방랑의 칼날', '물 속성 피해 증폭', 'HP(%)', ['증폭'], [[0,'생기',2],[1,'견고한 자태',1],[2,'강체',1],[6,'굳건한 방어',3]]],
+      ['반석의 흔적', '손', '반지', '땅', '방랑의 칼날', '땅 속성 피해 증폭', '에너지 회복 증폭', ['증폭'], [[0,'생기',2],[1,'견고한 자태',1],[4,'에너지 응집',2],[5,'강체',3]]],
+      ['천격의 파도', '손', '팔찌', '물', '방랑의 칼날', '물 속성 피해 증폭', '에너지 회복 증폭', ['증폭'], [[0,'생기',2],[2,'강체',2],[4,'맹공',2]]],
+
+      // [재연주의 장 6종]
+      ['순환하는 별의 숨결', '상의', '망토', '공용', '재연주의 장', 'HP', '없음', ['증폭','치유'], [[0,'기세 누적',2],[2,'급변',1],[3,'에너지 응집',1],[5,'굳건한 방어',3]]],
+      ['빛나는 별의 숨결', '하의', '신발', '공용', '재연주의 장', '방어', '없음', ['증폭','치유'], [[0,'기세 누적',2],[2,'생기',1],[3,'에너지 응집',1],[5,'굳건한 방어',3]]],
+      ['일월의 윤회', '머리·목', '비녀', '빛', '재연주의 장', '빛 속성 피해 증폭', 'HP(%)', ['증폭','치유'], [[0,'맹공',2],[1,'기세 누적',1],[2,'급변',1],[5,'에너지 응집',1],[6,'내력 관통',2]]],
+      ['비취의 숨결', '머리·목', '귀걸이', '나무', '재연주의 장', '나무 속성 피해 증폭', 'HP(%)', ['증폭','치유'], [[0,'생기',2],[1,'강체',1],[3,'에너지 응집',1],[4,'견고한 자태',2]]],
+      ['은하의 물결', '손', '팔찌', '빛', '재연주의 장', '빛 속성 피해 증폭', '에너지 회복 증폭', ['증폭','치유'], [[0,'생기',2],[1,'맹공',1],[4,'내력 관통',2]]],
+      ['푸른 생명력', '손', '팔찌', '나무', '재연주의 장', '나무 속성 피해 증폭', '에너지 회복 증폭', ['증폭','치유'], [[0,'강체',2],[1,'견고한 자태',1],[2,'에너지 응집',1]]],
+
+      // [자비로운 치유 8종]
+      ['수해의 그늘', '상의', '망토', '공용', '자비로운 치유', 'HP', '없음', ['치유','증폭'], [[0,'생기',2],[1,'견고한 자태',1],[4,'패기 폭발',1]]],
+      ['아침 이슬의 유희', '하의', '치마', '공용', '자비로운 치유', '방어', '없음', ['치유','증폭'], [[0,'견고한 자태',2],[1,'기세 누적',1],[2,'강체',1],[3,'에너지 응집',1],[6,'패기 폭발',2]]],
+      ['광휘의 메아리', '머리·목', '머리장식', '빛', '자비로운 치유', '빛 속성 피해 증폭', '치료 보너스', ['치유','증폭'], [[0,'생기',2],[1,'강체',1],[2,'견고한 자태',1]]],
+      ['수해의 계약', '머리·목', '머리장식', '나무', '자비로운 치유', '나무 속성 피해 증폭', '치료 보너스', ['치유','증폭'], [[0,'견고한 자태',2],[1,'강체',1],[2,'기세 누적',1],[3,'급변',1],[6,'패기 폭발',2]]],
+      ['샘물의 선물', '머리·목', '머리장식', '물', '자비로운 치유', '물 속성 피해 증폭', '치료 보너스', ['치유','증폭'], [[0,'강체',2],[1,'견고한 자태',1],[3,'에너지 응집',1],[6,'굳건한 방어',3]]],
+      ['광휘의 은총', '손', '팔찌', '빛', '자비로운 치유', '빛 속성 피해 증폭', '쿨타임 감소', ['치유','증폭'], [[0,'강체',2],[1,'생기',1],[4,'패기 폭발',2]]],
+      ['푸른 덩굴의 예찬', '손', '반지', '나무', '자비로운 치유', '나무 속성 피해 증폭', '쿨타임 감소', ['치유','증폭'], [[0,'생기',2],[1,'기세 누적',1],[2,'견고한 자태',1],[6,'급변',2]]],
+      ['끝없는 물결', '손', '팔찌', '물', '자비로운 치유', '물 속성 피해 증폭', '쿨타임 감소', ['치유','증폭'], [[0,'기세 누적',2],[1,'생기',1],[2,'급변',1],[6,'패기 폭발',2]]],
+
+      // [숨겨진 칼날 8종]
+      ['용사의 의지', '상의', '망토', '공용', '숨겨진 칼날', 'HP', '없음', ['폭발 딜러'], [[0,'굳건한 방어',2],[1,'맹공',1],[2,'예리한 수비',1]]],
+      ['용사의 장', '하의', '신발', '공용', '숨겨진 칼날', '방어', '없음', ['폭발 딜러'], [[0,'강체',2],[1,'맹공',1],[2,'예리한 수비',1]]],
+      ['태양의 여정', '머리·목', '머리장식', '불', '숨겨진 칼날', '불 속성 피해 증폭', '공격력', ['폭발 딜러'], [[0,'굳건한 방어',2],[1,'내력 관통 피해',1],[2,'관통·피해 증가',1]]],
+      ['피안의 그림자', '머리·목', '머리장식', '어둠', '숨겨진 칼날', '어둠 속성 피해 증폭', '공격력', ['폭발 딜러'], [[0,'강체',2],[1,'내력 관통 피해',1],[2,'예리한 수비',1],[4,'내력 관통·기세 누적',1]]],
+      ['서광의 강림', '머리·목', '목걸이', '빛', '숨겨진 칼날', '빛 속성 피해 증폭', '공격력', ['폭발 딜러'], [[0,'굳건한 방어',2],[1,'내력 관통 피해',1],[2,'예리한 수비',1]]],
+      ['작열의 길', '손', '팔찌', '불', '숨겨진 칼날', '불 속성 피해 증폭', '치명타 피해', ['폭발 딜러'], [[0,'강체',2],[1,'내력 관통',2],[2,'관통·피해 증가',2]]],
+      ['흩어진 달빛', '손', '팔찌', '어둠', '숨겨진 칼날', '어둠 속성 피해 증폭', '치명타 피해', ['폭발 딜러'], [[0,'굳건한 방어',2],[1,'내력 관통',1],[2,'맹공',1],[4,'내력 관통·기세 누적',1]]],
+      ['샛별의 비상', '손', '반지', '빛', '숨겨진 칼날', '빛 속성 피해 증폭', '치명타 피해', ['폭발 딜러'], [[0,'강체',2],[1,'내력 관통',1],[2,'별의 움직임·내력 관통',1]]],
+
+      // [고양된 순례 8종]
+      ['전투 의지', '상의', '망토', '공용', '고양된 순례', 'HP', '없음', ['폭발 딜러'], [[0,'굳건한 방어',2],[1,'맹공',1],[4,'사투',2]]],
+      ['개선의 소리', '하의', '신발', '공용', '고양된 순례', '방어', '없음', ['폭발 딜러'], [[0,'강체',2],[1,'맹공',1],[4,'사투',2]]],
+      ['구천의 뇌성', '머리·목', '귀걸이', '번개', '고양된 순례', '번개 속성 피해 증폭', '치명타 피해', ['폭발 딜러'], [[0,'굳건한 방어',2],[1,'내력 관통 피해',1],[2,'사투',1]]],
+      ['밤에 피어난 꽃', '머리·목', '머리장식', '어둠', '고양된 순례', '어둠 속성 피해 증폭', '치명타 피해', ['폭발 딜러'], [[0,'내력 관통',2],[1,'예리한 수비',1],[2,'관통·피해 증가',1]]],
+      ['돌의 심장', '머리·목', '귀걸이', '땅', '고양된 순례', '땅 속성 피해 증폭', '치명타 피해', ['폭발 딜러'], [[0,'굳건한 방어',2],[1,'내력 관통 피해',1],[2,'사투',1]]],
+      ['태양을 울리는 벼락', '손', '반지', '번개', '고양된 순례', '번개 속성 피해 증폭', '에너지 회복 증폭', ['폭발 딜러'], [[0,'생기',2],[1,'내력 관통 피해',1],[2,'절체절명',1]]],
+      ['밤에 뜨는 달', '손', '팔찌', '어둠', '고양된 순례', '어둠 속성 피해 증폭', '에너지 회복 증폭', ['폭발 딜러'], [[0,'맹공',2],[1,'내력 관통',1],[2,'관통·피해 증가',1],[5,'사투',1]]],
+      ['산의 뼈', '손', '반지', '땅', '고양된 순례', '땅 속성 피해 증폭', '에너지 회복 증폭', ['폭발 딜러'], [[0,'강체',2],[1,'내력 관통 피해',1],[2,'절체절명',1]]],
+
+      // [창공의 협주 6종]
+      ['성운의 공명', '상의', '원피스', '공용', '창공의 협주', 'HP', '없음', ['초월 딜러'], [[0,'굳건한 방어',2],[1,'초월 강도',1]]],
+      ['마음의 메아리', '하의', '신발', '공용', '창공의 협주', '방어', '없음', ['초월 딜러'], [[0,'생기',2],[1,'초월 치명타율',1],[4,'스트라이크·피해 증가',2]]],
+      ['물새의 지저귐', '머리·목', '귀걸이', '바람', '창공의 협주', '바람 속성 피해 증폭', '공격력', ['초월 딜러'], [[0,'기세 누적',2],[1,'초월 치명타율',1],[2,'관통·피해 증가',1],[4,'초월·강공의 칼날',1]]],
+      ['적염의 별', '머리·목', '귀걸이', '불', '창공의 협주', '불 속성 피해 증폭', '공격력', ['초월 딜러'], [[0,'기세 누적',2],[1,'초월 치명타율',1],[6,'스트라이크·피해 증가',2]]],
+      ['유리구름', '손', '반지', '바람', '창공의 협주', '바람 속성 피해 증폭', '초월 강도', ['초월 딜러'], [[0,'생기',2],[1,'초월 강도',1],[4,'초월·강공의 칼날',1]]],
+      ['불꽃의 개화', '손', '반지', '불', '창공의 협주', '불 속성 피해 증폭', '초월 강도', ['초월 딜러'], [[0,'굳건한 방어',2],[1,'생기',1],[3,'절체절명',1],[4,'초월 강도',2]]],
+
+      // [별과 달의 소리 8종]
+      ['별을 도는 바람', '상의', '망토', '공용', '별과 달의 소리', 'HP', '없음', ['초월 딜러'], [[0,'굳건한 방어',2],[1,'초월 강도',1],[2,'기세 누적',1]]],
+      ['조율의 신발', '하의', '신발', '공용', '별과 달의 소리', '방어', '없음', ['초월 딜러'], [[0,'초월 치명타율',2],[1,'악의 침식',1],[2,'급변',1]]],
+      ['숲의 속삭임', '머리·목', '귀걸이', '바람', '별과 달의 소리', '바람 속성 피해 증폭', '초월 강도', ['초월 딜러'], [[0,'초월 치명타율',2],[1,'관통·피해 증가',1],[6,'스트라이크·피해 증가',2]]],
+      ['서리달 비녀', '머리·목', '비녀', '얼음', '별과 달의 소리', '얼음 속성 피해 증폭', '초월 강도', ['초월 딜러'], [[0,'기세 누적',2],[1,'급변',1],[2,'초월 강도',1],[5,'악의 침식',1]]],
+      ['번개 사냥꾼', '머리·목', '귀걸이', '번개', '별과 달의 소리', '번개 속성 피해 증폭', '초월 강도', ['초월 딜러'], [[0,'악의 침식',2],[1,'초월 치명타율',1],[2,'별의 움직임·초월',1]]],
+      ['녹지의 노래', '손', '팔찌', '바람', '별과 달의 소리', '바람 속성 피해 증폭', '쿨타임 감소', ['초월 딜러'], [[0,'초월 강도',2],[1,'초월 치명타율',1],[2,'스트라이크·피해 증가',1],[6,'관통·피해 증가',2]]],
+      ['빙하의 단절', '손', '팔찌', '얼음', '별과 달의 소리', '얼음 속성 피해 증폭', '쿨타임 감소', ['초월 딜러'], [[0,'초월 치명타율',2],[1,'급변',1],[4,'절체절명',2],[5,'악의 침식',2]]],
+      ['번갯깃 질주', '손', '반지', '번개', '별과 달의 소리', '번개 속성 피해 증폭', '쿨타임 감소', ['초월 딜러'], [[0,'초월 강도',2],[1,'초월 치명타율',1],[2,'스트라이크·피해 증가',1],[6,'별의 움직임·초월',2]]],
+
+      // [파쇄의 칼날 8종]
+      ['장벽을 가르는 찬가', '상의', '망토', '공용', '파쇄의 칼날', 'HP', '없음', ['격파'], [[0,'생기',2],[1,'기세 누적',1],[2,'내력 관통',1]]],
+      ['바람을 가르는 칼날', '하의', '신발', '공용', '파쇄의 칼날', '방어', '없음', ['격파'], [[0,'강체',2],[1,'생기',1],[2,'내력 관통',1]]],
+      ['낙뢰의 심판', '머리·목', '귀걸이', '번개', '파쇄의 칼날', '번개 속성 피해 증폭', '강인성 파괴치', ['격파'], [[0,'맹공',2],[1,'패기 폭발',1],[2,'내력 관통',1]]],
+      ['명야의 쇄혼', '머리·목', '비녀', '어둠', '파쇄의 칼날', '어둠 속성 피해 증폭', '강인성 파괴치', ['격파'], [[0,'맹공',2],[1,'기세 누적',1],[2,'내력 관통',1],[3,'스트라이크·피해 증가',1]]],
+      ['순풍의 순시', '머리·목', '머리장식', '바람', '파쇄의 칼날', '바람 속성 피해 증폭', '강인성 파괴치', ['격파'], [[0,'맹공',2],[1,'기세 누적',1],[2,'내력 관통',1],[3,'관통·피해 증가',1]]],
+      ['명야의 상심', '손', '팔찌', '어둠', '파쇄의 칼날', '어둠 속성 피해 증폭', '공격력', ['격파'], [[0,'맹공',2],[1,'스트라이크·피해 증가',1],[2,'관통·피해 증가',1]]],
+      ['천둥의 심판', '손', '팔찌', '번개', '파쇄의 칼날', '번개 속성 피해 증폭', '공격력', ['격파'], [[0,'맹공',2],[1,'기세 누적',1],[2,'패기 폭발',1]]],
+      ['순풍의 여행', '손', '팔찌', '바람', '파쇄의 칼날', '바람 속성 피해 증폭', '공격력', ['격파'], [[0,'맹공',2],[2,'관통·피해 증가',1]]],
+
+      // [틈새의 그림자 8종]
+      ['하늘의 결의', '상의', '갑옷', '공용', '틈새의 그림자', 'HP', '없음', ['격파'], [[0,'생기',2],[1,'기세 누적',1],[2,'내력 관통',1]]],
+      ['하늘의 합주', '하의', '신발', '공용', '틈새의 그림자', '방어', '없음', ['격파'], [[0,'강체',2],[1,'생기',1],[2,'내력 관통',1]]],
+      ['그을린 험로', '머리·목', '머리장식', '불', '틈새의 그림자', '불 속성 피해 증폭', '강인성 파괴치', ['격파'], [[0,'맹공',2],[1,'강체',1],[2,'내력 관통',1]]],
+      ['깊은 달의 인장', '머리·목', '귀걸이', '땅', '틈새의 그림자', '땅 속성 피해 증폭', '강인성 파괴치', ['격파'], [[0,'맹공',2],[1,'강체',1],[3,'내력 관통',1]]],
+      ['심연의 매장', '머리·목', '목걸이', '물', '틈새의 그림자', '물 속성 피해 증폭', '강인성 파괴치', ['격파'], [[0,'맹공',2],[1,'기세 누적',1],[2,'내력 관통',1]]],
+      ['가라앉은 절벽', '손', '팔찌', '물', '틈새의 그림자', '물 속성 피해 증폭', '에너지 회복 증폭', ['격파'], [[0,'맹공',2],[1,'강체',1],[4,'별의 움직임·내력 관통',1]]],
+      ['붉은 잔재', '손', '팔찌', '불', '틈새의 그림자', '불 속성 피해 증폭', '에너지 회복 증폭', ['격파'], [[0,'맹공',2],[1,'견고한 자태',1],[4,'별의 움직임·내력 관통',1]]],
+      ['차가운 일조', '손', '반지', '땅', '틈새의 그림자', '땅 속성 피해 증폭', '에너지 회복 증폭', ['격파'], [[0,'맹공',2],[1,'견고한 자태',1],[4,'별의 움직임·내력 관통',1]]],
+    ];
+
+    const EQUIPMENT = RAW_EQUIP.map((row, idx) => ({
+      id: idx + 1,
+      name: row[0],
+      slot: row[1],
+      subtype: row[2],
+      element: row[3],
+      set: row[4],
+      stat1: row[5],
+      stat2: row[6],
+      roles: row[7],
+      skills: row[8].map(([star, name, lv]) => ({ star, name, lv })),
+    }));
+
+    const EQUIP_MAP = Object.fromEntries(EQUIPMENT.map((e) => [e.id, e]));
+    const EQUIP_BY_NAME = Object.fromEntries(EQUIPMENT.map((e) => [e.name, e]));
+
+    // 23 Equipment Skills (Exact Verbatim Values)
+    const SKILLS = [
+      // Blue (10)
+      {
+        name: '맹공',
+        grade: 'blue',
+        summary: '공격력(%) 증가',
+        hasLv10Bonus: false,
+        levels: ['+3.5%','+4.5%','+5.8%','+8%','+11.5%','+15%','+20%','+25%','+29%','+33%','+35%','+37%','+38%','+39%','+40%'].map((v) => `공격력 ${v}`),
+      },
+      {
+        name: '내력 관통',
+        grade: 'blue',
+        summary: '치명타율 증가',
+        hasLv10Bonus: false,
+        levels: ['+2%','+2.5%','+3.5%','+5%','+7.5%','+10%','+12.5%','+16%','+18.5%','+20.5%','+22%','+23%','+24%','+25%','+26%'].map((v) => `치명타율 ${v}`),
+      },
+      {
+        name: '내력 관통 피해',
+        grade: 'blue',
+        summary: '치명타 피해 증가',
+        hasLv10Bonus: false,
+        levels: ['+4%','+5%','+7%','+10%','+15%','+20%','+25%','+32%','+37%','+41%','+44%','+46%','+48%','+50%','+52%'].map((v) => `치명타 피해 ${v}`),
+      },
+      {
+        name: '기세 누적',
+        grade: 'blue',
+        summary: '공격력 증가, 피해를 입히면 피해 증폭 증가',
+        hasLv10Bonus: true,
+        levels: [
+          '공격력 +40pt',
+          '공격력 +50pt',
+          '공격력 +70pt',
+          '공격력 +100pt',
+          '공격력 +140pt',
+          '공격력 +190pt',
+          '공격력 +240pt',
+          '공격력 +300pt',
+          '공격력 +350pt',
+          '공격력 +390pt, 착용자가 피해를 입히면 자신이 입히는 피해 +1.2% (15초 지속, 최대 10회 중첩 가능)',
+          '공격력 +420pt, 착용자가 피해를 입히면 자신이 입히는 피해 +1.2% (15초 지속, 최대 10회 중첩 가능)',
+          '공격력 +430pt, 착용자가 피해를 입히면 자신이 입히는 피해 +1.2% (15초 지속, 최대 10회 중첩 가능)',
+          '공격력 +440pt, 착용자가 피해를 입히면 자신이 입히는 피해 +1.2% (15초 지속, 최대 10회 중첩 가능)',
+          '공격력 +450pt, 착용자가 피해를 입히면 자신이 입히는 피해 +1.2% (15초 지속, 최대 10회 중첩 가능)',
+          '공격력 +460pt, 착용자가 피해를 입히면 자신이 입히는 피해 +1.2% (15초 지속, 최대 10회 중첩 가능)',
+        ],
+      },
+      {
+        name: '강체',
+        grade: 'blue',
+        summary: 'HP(%) 증가',
+        hasLv10Bonus: false,
+        levels: ['+3.5%','+4.5%','+6%','+8.5%','+12%','+16.5%','+21.5%','+26.5%','+30.5%','+34%','+36.5%','+38%','+39%','+40%','+41%'].map((v) => `HP ${v}`),
+      },
+      {
+        name: '생기',
+        grade: 'blue',
+        summary: 'HP 증가, HP가 낮은 경우 실드 부여',
+        hasLv10Bonus: true,
+        levels: [
+          'HP +300pt',
+          'HP +400pt',
+          'HP +550pt',
+          'HP +750pt',
+          'HP +1050pt',
+          'HP +1500pt',
+          'HP +1950pt',
+          'HP +2350pt',
+          'HP +2750pt',
+          'HP +3050pt, 착용자의 HP가 20% 미만일 경우 자신의 최대 HP의 10%에 해당하는 실드 획득 (쿨타임 20초)',
+          'HP +3300pt, 착용자의 HP가 20% 미만일 경우 자신의 최대 HP의 10%에 해당하는 실드 획득 (쿨타임 20초)',
+          'HP +3400pt, 착용자의 HP가 20% 미만일 경우 자신의 최대 HP의 10%에 해당하는 실드 획득 (쿨타임 20초)',
+          'HP +3500pt, 착용자의 HP가 20% 미만일 경우 자신의 최대 HP의 10%에 해당하는 실드 획득 (쿨타임 20초)',
+          'HP +3600pt, 착용자의 HP가 20% 미만일 경우 자신의 최대 HP의 10%에 해당하는 실드 획득 (쿨타임 20초)',
+          'HP +3700pt, 착용자의 HP가 20% 미만일 경우 자신의 최대 HP의 10%에 해당하는 실드 획득 (쿨타임 20초)',
+        ],
+      },
+      {
+        name: '굳건한 방어',
+        grade: 'blue',
+        summary: '방어력(%) 증가',
+        hasLv10Bonus: false,
+        levels: ['+7%','+9%','+12%','+17%','+24%','+33%','+42.5%','+52.5%','+61%','+68%','+73%','+75%','+77%','+78.5%','+80%'].map((v) => `방어력 ${v}`),
+      },
+      {
+        name: '견고한 자태',
+        grade: 'blue',
+        summary: '방어력 증가, 피해를 받으면 공격력 증가',
+        hasLv10Bonus: true,
+        levels: [
+          '방어력 +30pt',
+          '방어력 +40pt',
+          '방어력 +55pt',
+          '방어력 +75pt',
+          '방어력 +105pt',
+          '방어력 +150pt',
+          '방어력 +195pt',
+          '방어력 +235pt',
+          '방어력 +275pt',
+          '방어력 +305pt, 착용자가 피해를 받으면 자신의 공격력 +2.5% (15초 지속, 최대 4회 중첩 가능)',
+          '방어력 +330pt, 착용자가 피해를 받으면 자신의 공격력 +2.5% (15초 지속, 최대 4회 중첩 가능)',
+          '방어력 +340pt, 착용자가 피해를 받으면 자신의 공격력 +2.5% (15초 지속, 최대 4회 중첩 가능)',
+          '방어력 +350pt, 착용자가 피해를 받으면 자신의 공격력 +2.5% (15초 지속, 최대 4회 중첩 가능)',
+          '방어력 +360pt, 착용자가 피해를 받으면 자신의 공격력 +2.5% (15초 지속, 최대 4회 중첩 가능)',
+          '방어력 +370pt, 착용자가 피해를 받으면 자신의 공격력 +2.5% (15초 지속, 최대 4회 중첩 가능)',
+        ],
+      },
+      {
+        name: '초월 강도',
+        grade: 'blue',
+        summary: '초월 강도 증가',
+        hasLv10Bonus: true,
+        levels: [
+          '초월 강도 +30pt',
+          '초월 강도 +35pt',
+          '초월 강도 +50pt',
+          '초월 강도 +70pt',
+          '초월 강도 +100pt',
+          '초월 강도 +130pt',
+          '초월 강도 +170pt',
+          '초월 강도 +210pt',
+          '초월 강도 +245pt',
+          '초월 강도 +270pt, 착용자가 초월 피해를 입힐 경우 자신의 초월 치명타율 +10% (15초 지속)',
+          '초월 강도 +290pt, 착용자가 초월 피해를 입힐 경우 자신의 초월 치명타율 +10% (15초 지속)',
+          '초월 강도 +300pt, 착용자가 초월 피해를 입힐 경우 자신의 초월 치명타율 +10% (15초 지속)',
+          '초월 강도 +310pt, 착용자가 초월 피해를 입힐 경우 자신의 초월 치명타율 +10% (15초 지속)',
+          '초월 강도 +320pt, 착용자가 초월 피해를 입힐 경우 자신의 초월 치명타율 +10% (15초 지속)',
+          '초월 강도 +330pt, 착용자가 초월 피해를 입힐 경우 자신의 초월 치명타율 +10% (15초 지속)',
+        ],
+      },
+      {
+        name: '초월 치명타율',
+        grade: 'blue',
+        summary: '초월 치명타율 증가',
+        hasLv10Bonus: false,
+        levels: ['+1.7%','+2.2%','+3%','+4.3%','+6%','+8.2%','+10.5%','+13%','+15%','+17%','+18%','+19%','+20%','+21%','+22%'].map((v) => `초월 치명타율 ${v}`),
+      },
+
+      // Purple (11)
+      {
+        name: '패기 폭발',
+        grade: 'purple',
+        summary: '최대 HP 증가, 공격력(%) 증가',
+        hasLv10Bonus: false,
+        levels: [
+          'HP +2%, 공격력 +4.5%',
+          'HP +3%, 공격력 +6%',
+          'HP +4%, 공격력 +7.5%',
+          'HP +5.5%, 공격력 +10.5%',
+          'HP +7%, 공격력 +13.5%',
+          'HP +9%, 공격력 +17.5%',
+          'HP +10.5%, 공격력 +21.5%',
+          'HP +12.5%, 공격력 +25%',
+          'HP +13.5%, 공격력 +27.5%',
+          'HP +15%, 공격력 +30%',
+        ],
+      },
+      {
+        name: '스트라이크·피해 증가',
+        grade: 'purple',
+        summary: '스킬, 궁극기 피해 증폭(%)',
+        hasLv10Bonus: false,
+        levels: ['+3.5%','+4.5%','+6%','+8%','+10%','+13%','+16%','+18.5%','+20%','+22%'].map((v) => `액티브 스킬 및 궁극 스킬 피해 ${v}`),
+      },
+      {
+        name: '관통·피해 증가',
+        grade: 'purple',
+        summary: '일반 공격, 강공 피해 증폭(%)',
+        hasLv10Bonus: false,
+        levels: ['+3.5%','+4.5%','+6%','+8%','+10%','+13%','+16%','+18.5%','+20%','+22%'].map((v) => `일반 공격 및 강공 피해 ${v}`),
+      },
+      {
+        name: '예리한 수비',
+        grade: 'purple',
+        summary: '방어력 증가, 치명타 피해 증가',
+        hasLv10Bonus: false,
+        levels: [
+          '방어력 +5pt, 치명타 피해 +5%',
+          '방어력 +7pt, 치명타 피해 +7%',
+          '방어력 +10pt, 치명타 피해 +9.5%',
+          '방어력 +14pt, 치명타 피해 +13%',
+          '방어력 +19pt, 치명타 피해 +17%',
+          '방어력 +24pt, 치명타 피해 +22%',
+          '방어력 +30pt, 치명타 피해 +25%',
+          '방어력 +35pt, 치명타 피해 +30%',
+          '방어력 +38pt, 치명타 피해 +32.5%',
+          '방어력 +40pt, 치명타 피해 +35%',
+        ],
+      },
+      {
+        name: '에너지 응집',
+        grade: 'purple',
+        summary: '에너지 회복 증폭',
+        hasLv10Bonus: false,
+        levels: ['+3%','+4%','+5%','+7%','+9.5%','+12%','+15%','+17%','+19%','+20%'].map((v) => `궁극 에너지 회복 속도 ${v}`),
+      },
+      {
+        name: '급변',
+        grade: 'purple',
+        summary: '스킬 쿨타임 감소',
+        hasLv10Bonus: false,
+        levels: ['-1.5%','-2%','-2.5%','-3.5%','-4.5%','-6%','-7.5%','-8.5%','-9.5%','-10%'].map((v) => `액티브 스킬 쿨타임 ${v}`),
+      },
+      {
+        name: '사투',
+        grade: 'purple',
+        summary: '방어력 감소 및 치명타율 증가',
+        hasLv10Bonus: false,
+        levels: [
+          '방어력 -1%, 치명타율 +2.5%',
+          '방어력 -1.5%, 치명타율 +3%',
+          '방어력 -2%, 치명타율 +4%',
+          '방어력 -2.5%, 치명타율 +6%',
+          '방어력 -3%, 치명타율 +9%',
+          '방어력 -3.5%, 치명타율 +13%',
+          '방어력 -4%, 치명타율 +18.5%',
+          '방어력 -4.5%, 치명타율 +20%',
+          '방어력 -5%, 치명타율 +21%',
+          '방어력 -5.5%, 치명타율 +22%',
+        ],
+      },
+      {
+        name: '악의 침식',
+        grade: 'purple',
+        summary: '최대 HP 감소 및 방어 관통 증가',
+        hasLv10Bonus: false,
+        levels: [
+          'HP -1%, 방어 관통 +3.5%',
+          'HP -1.5%, 방어 관통 +4.5%',
+          'HP -2%, 방어 관통 +6%',
+          'HP -2.5%, 방어 관통 +8%',
+          'HP -3%, 방어 관통 +10.5%',
+          'HP -3.5%, 방어 관통 +13.5%',
+          'HP -4%, 방어 관통 +16%',
+          'HP -4.5%, 방어 관통 +18%',
+          'HP -5%, 방어 관통 +20%',
+          'HP -5.5%, 방어 관통 +22%',
+        ],
+      },
+      {
+        name: '절체절명',
+        grade: 'purple',
+        summary: '극한 회피 시전 성공 시 공격력 증가',
+        hasLv10Bonus: false,
+        levels: [
+          '착용자가 완벽 회피 발동 시 자신의 공격력 +2% (15초 지속, 최대 3회 중첩 가능)',
+          '착용자가 완벽 회피 발동 시 자신의 공격력 +3% (15초 지속, 최대 3회 중첩 가능)',
+          '착용자가 완벽 회피 발동 시 자신의 공격력 +4% (15초 지속, 최대 3회 중첩 가능)',
+          '착용자가 완벽 회피 발동 시 자신의 공격력 +5.5% (15초 지속, 최대 3회 중첩 가능)',
+          '착용자가 완벽 회피 발동 시 자신의 공격력 +6.5% (15초 지속, 최대 3회 중첩 가능)',
+          '착용자가 완벽 회피 발동 시 자신의 공격력 +7.5% (15초 지속, 최대 3회 중첩 가능)',
+        ],
+      },
+      {
+        name: '별의 움직임·내력 관통',
+        grade: 'purple',
+        summary: '캐릭터 등장 시 치명타율 및 치명타 피해 증가',
+        hasLv10Bonus: false,
+        levels: [
+          '착용자 교체 등장 시 자신의 치명타율 +3.5%, 치명타 피해 +7% (15초 지속)',
+          '착용자 교체 등장 시 자신의 치명타율 +5%, 치명타 피해 +10% (15초 지속)',
+          '착용자 교체 등장 시 자신의 치명타율 +7%, 치명타 피해 +14% (15초 지속)',
+          '착용자 교체 등장 시 자신의 치명타율 +9%, 치명타 피해 +18% (15초 지속)',
+          '착용자 교체 등장 시 자신의 치명타율 +10%, 치명타 피해 +20% (15초 지속)',
+          '착용자 교체 등장 시 자신의 치명타율 +11%, 치명타 피해 +22% (15초 지속)',
+        ],
+      },
+      {
+        name: '별의 움직임·초월',
+        grade: 'purple',
+        summary: '캐릭터 등장 시 초월 강도 및 초월 치명타율 증가',
+        hasLv10Bonus: false,
+        levels: [
+          '착용자 교체 등장 시 자신의 초월 강도 +60pt, 초월 치명타율 +3% (15초 지속)',
+          '착용자 교체 등장 시 자신의 초월 강도 +85pt, 초월 치명타율 +4% (15초 지속)',
+          '착용자 교체 등장 시 자신의 초월 강도 +115pt, 초월 치명타율 +5% (15초 지속)',
+          '착용자 교체 등장 시 자신의 초월 강도 +150pt, 초월 치명타율 +7% (15초 지속)',
+          '착용자 교체 등장 시 자신의 초월 강도 +175pt, 초월 치명타율 +8% (15초 지속)',
+          '착용자 교체 등장 시 자신의 초월 강도 +190pt, 초월 치명타율 +10% (15초 지속)',
+        ],
+      },
+
+      // Gold (2)
+      {
+        name: '내력 관통·기세 누적',
+        grade: 'gold',
+        summary: '일반 공격으로 치명타를 발동할 때마다 공격력과 치명타 피해 증가',
+        hasLv10Bonus: false,
+        levels: [
+          '착용자가 일반 공격으로 치명타 발동 시 자신의 공격력 +1%, 치명타 피해 +1.5% (15초 지속, 최대 5회 중첩 가능)',
+          '착용자가 일반 공격으로 치명타 발동 시 자신의 공격력 +2%, 치명타 피해 +3% (15초 지속, 최대 5회 중첩 가능)',
+          '착용자가 일반 공격으로 치명타 발동 시 자신의 공격력 +3%, 치명타 피해 +5% (15초 지속, 최대 5회 중첩 가능)',
+        ],
+      },
+      {
+        name: '초월·강공의 칼날',
+        grade: 'gold',
+        summary: '강공 시 캐릭터 초월 강도와 초월 치명타율 증가',
+        hasLv10Bonus: false,
+        levels: [
+          '착용자가 강공 시전 시 자신의 초월 강도 +18pt (15초 지속, 4회 중첩 가능), 최대 중첩 달성 시 자신의 초월 치명타율 +3%',
+          '착용자가 강공 시전 시 자신의 초월 강도 +36pt (15초 지속, 4회 중첩 가능), 최대 중첩 달성 시 자신의 초월 치명타율 +6%',
+          '착용자가 강공 시전 시 자신의 초월 강도 +55pt (15초 지속, 4회 중첩 가능), 최대 중첩 달성 시 자신의 초월 치명타율 +10%',
+        ],
+      },
+    ];
+
+    const SKILL_MAP = Object.fromEntries(SKILLS.map((s) => [s.name, s]));
+
+    // Reverse lookup: skillName -> [{ equip, star, lv }]
+    const SKILL_OWNERS = {};
+    SKILLS.forEach((s) => (SKILL_OWNERS[s.name] = []));
+    EQUIPMENT.forEach((eq) => {
+      eq.skills.forEach((sk) => {
+        if (SKILL_OWNERS[sk.name]) {
+          SKILL_OWNERS[sk.name].push({ equip: eq, star: sk.star, lv: sk.lv });
+        }
+      });
+    });
+
+    // =========================================================================
+    // 2. VISUAL STYLE HELPERS
+    // =========================================================================
+
+    const COMBAT_ELEMENTS = ['불', '물', '바람', '땅', '번개', '얼음', '나무', '빛', '어둠', '무속성'];
+    const ELEMENTS_ORDER = [...COMBAT_ELEMENTS, '공용'];
+
+    const ELEMENT_STYLES = {
+      불: { badge: 'bg-red-500/15 text-red-300 border-red-500/40', dot: 'bg-red-400', borderLeft: 'border-l-red-500/70' },
+      물: { badge: 'bg-blue-500/15 text-blue-300 border-blue-500/40', dot: 'bg-blue-400', borderLeft: 'border-l-blue-500/70' },
+      바람: { badge: 'bg-teal-500/15 text-teal-300 border-teal-500/40', dot: 'bg-teal-400', borderLeft: 'border-l-teal-500/70' },
+      번개: { badge: 'bg-indigo-500/15 text-indigo-300 border-indigo-500/40', dot: 'bg-indigo-400', borderLeft: 'border-l-indigo-500/70' },
+      땅: { badge: 'bg-orange-500/15 text-orange-300 border-orange-500/40', dot: 'bg-orange-400', borderLeft: 'border-l-orange-500/70' },
+      나무: { badge: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40', dot: 'bg-emerald-400', borderLeft: 'border-l-emerald-500/70' },
+      얼음: { badge: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/40', dot: 'bg-cyan-400', borderLeft: 'border-l-cyan-500/70' },
+      빛: { badge: 'bg-yellow-500/15 text-yellow-200 border-yellow-500/40', dot: 'bg-yellow-300', borderLeft: 'border-l-yellow-400/70' },
+      어둠: { badge: 'bg-fuchsia-500/15 text-fuchsia-300 border-fuchsia-500/40', dot: 'bg-fuchsia-400', borderLeft: 'border-l-fuchsia-500/70' },
+      무속성: { badge: 'bg-zinc-400/15 text-zinc-200 border-zinc-400/40', dot: 'bg-zinc-300', borderLeft: 'border-l-zinc-400/70' },
+      공용: { badge: 'bg-slate-600/25 text-slate-300 border-slate-500/40', dot: 'bg-slate-400', borderLeft: 'border-l-slate-600/70' },
+    };
+
+    const GRADE_STYLES = {
+      blue: 'bg-sky-500/12 text-sky-300 border-sky-500/35 hover:bg-sky-500/25',
+      purple: 'bg-purple-500/12 text-purple-300 border-purple-500/35 hover:bg-purple-500/25',
+      gold: 'bg-amber-500/15 text-amber-200 border-amber-400/45 hover:bg-amber-500/25',
+    };
+
+    const GRADE_LABEL = {
+      blue: '파랑',
+      purple: '보라',
+      gold: '노랑',
+    };
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    function elBadge(el) {
+      const st = ELEMENT_STYLES[el] || ELEMENT_STYLES['공용'];
+      return `<span class="inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 text-[11px] font-semibold ${st.badge}"><span class="h-1.5 w-1.5 rounded-full ${st.dot}"></span>${el}</span>`;
+    }
+
+    function roleBadge(roleId, isCompat = false) {
+      const r = ROLE_MAP[roleId];
+      const cls = r ? r.badgeCls : 'bg-slate-700 text-slate-300 border-slate-600';
+      return `<span class="inline-flex items-center rounded-md border px-1.5 py-0.5 text-[10px] font-semibold ${cls}">${roleId}${isCompat ? '(호환)' : ''}</span>`;
+    }
+
+    function skillBadge(sk, interactive = true) {
+      const info = SKILL_MAP[sk.name];
+      const grade = info ? info.grade : 'blue';
+      const cls = GRADE_STYLES[grade];
+      const starText = sk.star > 0 ? `<span class="opacity-75 mr-1">◇${sk.star}</span>` : '';
+      const lvText = sk.lv ? `<span class="ml-1 font-bold tabular-nums">Lv.${sk.lv}</span>` : '';
+      if (interactive) {
+        return `<button type="button" data-skill-modal="${sk.name}" class="inline-flex items-center rounded-md border px-2 py-0.5 text-[11px] font-medium transition cursor-pointer ${cls}">${starText}${sk.name}${lvText}</button>`;
+      }
+      return `<span class="inline-flex items-center rounded-md border px-2 py-0.5 text-[11px] font-medium ${cls}">${starText}${sk.name}${lvText}</span>`;
+    }
+
+    function gradeBadge(grade) {
+      const cls = GRADE_STYLES[grade];
+      return `<span class="inline-flex items-center rounded-md border px-2 py-0.5 text-[11px] font-semibold ${cls}">${GRADE_LABEL[grade]}</span>`;
+    }
+
+    // =========================================================================
+    // 3. STATE & INITIALIZATION
+    // =========================================================================
+
+    const state = {
+      activeTab: 'recommend',
+      activeRole: '폭발 딜러',
+      recElement: '',
+      viewMode: 'card',
+      sortBy: 'default',
+      search: '',
+      role: '',
+      slot: '',
+      element: '',
+      set: '',
+      stat: '',
+      selectedSkills: new Set(),
+      skillFilterOpen: true,
+      setsRoleFilter: '',
+      skillSearch: '',
+      skillGrade: '',
+      modalHistory: [], // { type: 'equip'|'skill', id: number|string }
+      currentModal: null,
+    };
+
+    function switchTab(target) {
+      state.activeTab = target;
+      document.querySelectorAll('.tab-btn').forEach((b) => {
+        const isActive = b.dataset.tab === target;
+        b.className = isActive
+          ? 'tab-btn inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-sky-400/50 bg-sky-500/15 px-3.5 py-2 text-xs sm:text-sm font-semibold text-sky-300 shadow-sm transition'
+          : 'tab-btn inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-transparent px-3.5 py-2 text-xs sm:text-sm font-medium text-slate-400 transition hover:bg-slate-800/70 hover:text-slate-200';
+      });
+      document.querySelectorAll('.tab-panel').forEach((p) => {
+        p.classList.toggle('hidden', p.id !== `tab-${target}`);
+      });
+      refreshIcons();
+    }
+
+    function initFilters() {
+      const elSel = document.getElementById('filter-element');
+      ELEMENTS_ORDER.forEach((el) => {
+        const opt = document.createElement('option');
+        opt.value = el;
+        opt.textContent = el;
+        elSel.appendChild(opt);
+      });
+
+      const setSel = document.getElementById('filter-set');
+      SETS.forEach((s) => {
+        const opt = document.createElement('option');
+        opt.value = s.name;
+        opt.textContent = s.name;
+        setSel.appendChild(opt);
+      });
+
+      const statSet = new Set();
+      EQUIPMENT.forEach((e) => {
+        if (e.stat2 !== '없음') statSet.add(e.stat2);
+        else statSet.add(e.stat1);
+      });
+      const statSel = document.getElementById('filter-stat');
+      Array.from(statSet).sort().forEach((st) => {
+        const opt = document.createElement('option');
+        opt.value = st;
+        opt.textContent = st;
+        statSel.appendChild(opt);
+      });
+
+      renderSkillFilterChips();
+    }
+
+    function renderSkillFilterChips() {
+      const container = document.getElementById('skill-filter-chips');
+      const countEl = document.getElementById('selected-skill-count');
+      if (state.selectedSkills.size > 0) {
+        countEl.textContent = `${state.selectedSkills.size}개 선택`;
+        countEl.classList.remove('hidden');
+      } else {
+        countEl.classList.add('hidden');
+      }
+
+      container.classList.toggle('hidden', !state.skillFilterOpen);
+      const labelEl = document.getElementById('toggle-skill-label');
+      labelEl.innerHTML = state.skillFilterOpen
+        ? `<span>접기</span><i data-lucide="chevron-up" class="h-3.5 w-3.5"></i>`
+        : `<span>펼치기</span><i data-lucide="chevron-down" class="h-3.5 w-3.5"></i>`;
+
+      container.innerHTML = SKILLS.map((s) => {
+        const active = state.selectedSkills.has(s.name);
+        const baseCls = active
+          ? s.grade === 'gold'
+            ? 'border-amber-400 bg-amber-500/30 text-amber-100 shadow-sm'
+            : s.grade === 'purple'
+            ? 'border-purple-400 bg-purple-500/30 text-purple-100 shadow-sm'
+            : 'border-sky-400 bg-sky-500/30 text-sky-100 shadow-sm'
+          : 'border-slate-800 bg-slate-950/80 text-slate-400 hover:border-slate-600 hover:text-slate-200';
+        const dotCls = s.grade === 'gold' ? 'bg-amber-400' : s.grade === 'purple' ? 'bg-purple-400' : 'bg-sky-400';
+        return `<button type="button" data-filter-skill="${s.name}" class="inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-medium transition ${baseCls}"><span class="h-1.5 w-1.5 rounded-full ${dotCls}"></span>${s.name}</button>`;
+      }).join('');
+      refreshIcons();
+    }
+
+    // =========================================================================
+    // 4. TAB 1: ROLE RECOMMENDATION RENDERING
+    // =========================================================================
+
+    function renderRoleSelector() {
+      const container = document.getElementById('role-selector-container');
+      container.innerHTML = ROLES.map((r) => {
+        const active = state.activeRole === r.id;
+        const cls = active
+          ? `${r.activeBorder} shadow-lg`
+          : 'border-slate-800/90 bg-slate-900/65 hover:border-slate-700 hover:bg-slate-900';
+        return `
+          <button type="button" data-select-role="${r.id}" class="group rounded-2xl border p-3.5 text-left transition ${cls}">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="flex h-7 w-7 items-center justify-center rounded-lg border border-slate-700/80 bg-slate-950/80 ${active ? r.accentText : 'text-slate-400 group-hover:text-slate-200'}">
+                  <i data-lucide="${r.icon}" class="h-4 w-4"></i>
+                </span>
+                <span class="text-sm font-bold text-slate-100">${r.id}</span>
+              </div>
+              ${active ? `<span class="rounded-full bg-sky-500/20 px-2 py-0.5 text-[10px] font-bold text-sky-300">선택</span>` : ''}
+            </div>
+            <p class="mt-2 text-[11px] text-slate-400 leading-relaxed">${r.subtitle}</p>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderRecElementChips() {
+      const container = document.getElementById('rec-element-chips');
+      const resetBtn = document.getElementById('rec-el-reset');
+      resetBtn.classList.toggle('hidden', state.recElement === '');
+
+      const allActive = state.recElement === '';
+      let html = `<button type="button" data-rec-el="" class="rounded-lg border px-3 py-1.5 text-xs font-semibold transition ${
+        allActive
+          ? 'border-sky-400 bg-sky-500/25 text-sky-200 shadow-sm'
+          : 'border-slate-800 bg-slate-950 text-slate-400 hover:border-slate-600 hover:text-slate-200'
+      }">전체</button>`;
+
+      html += COMBAT_ELEMENTS.map((el) => {
+        const active = state.recElement === el;
+        const st = ELEMENT_STYLES[el];
+        const cls = active
+          ? `${st.badge} ring-1 ring-white/40 font-bold shadow-sm`
+          : 'border-slate-800 bg-slate-950 text-slate-400 hover:border-slate-600 hover:text-slate-200';
+        return `<button type="button" data-rec-el="${el}" class="inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs transition ${cls}"><span class="h-2 w-2 rounded-full ${st.dot}"></span>${el}</button>`;
+      }).join('');
+
+      container.innerHTML = html;
+    }
+
+    function renderRecommendTab() {
+      renderRoleSelector();
+      renderRecElementChips();
+
+      const role = ROLE_MAP[state.activeRole];
+      const selEl = state.recElement;
+      const container = document.getElementById('role-recommend-content');
+
+      const setEntries = role.sets.map((rs) => {
+        const setInfo = SET_MAP[rs.name];
+        const items = EQUIPMENT.filter((e) => e.set === rs.name);
+        const supportedEls = Array.from(new Set(items.filter((e) => e.element !== '공용').map((e) => e.element)));
+        const hasEl = !selEl || supportedEls.includes(selEl);
+        return { ...rs, setInfo, items, supportedEls, hasEl };
+      });
+
+      const primarySets = selEl ? setEntries.filter((s) => s.hasEl) : setEntries;
+      const referenceSets = selEl ? setEntries.filter((s) => !s.hasEl) : [];
+
+      const roleWeapons = role.weapons.map((wName) => EQUIP_BY_NAME[wName]).filter(Boolean);
+      const matchedWeapons = selEl ? roleWeapons.filter((w) => w.element === selEl) : roleWeapons;
+      const otherWeapons = selEl ? roleWeapons.filter((w) => w.element !== selEl) : [];
+
+      function renderSetCard(entry, isReference = false) {
+        const slotsOrder = ['상의', '하의', '머리·목', '손'];
+        const fullSetItems =
+          selEl && !isReference
+            ? [
+                entry.items.find((e) => e.slot === '상의'),
+                entry.items.find((e) => e.slot === '하의'),
+                entry.items.find((e) => e.slot === '머리·목' && e.element === selEl),
+                entry.items.find((e) => e.slot === '손' && e.element === selEl),
+              ].filter(Boolean)
+            : [];
+
+        // Aggregate skill totals for the 4-piece combo when element is selected
+        let comboSkillSummary = '';
+        if (fullSetItems.length === 4) {
+          const totals = {};
+          fullSetItems.forEach((eq) => {
+            eq.skills.forEach((sk) => {
+              totals[sk.name] = (totals[sk.name] || 0) + sk.lv;
+            });
+          });
+          const sortedSkills = Object.entries(totals).sort((a, b) => b[1] - a[1]);
+          comboSkillSummary = `
+            <div class="mt-3 border-t border-emerald-500/20 pt-2.5">
+              <div class="mb-1.5 text-[11px] font-medium text-emerald-200/80">4부위 풀돌파(◇6) 기준 합산 스킬 레벨</div>
+              <div class="flex flex-wrap gap-1.5">
+                ${sortedSkills
+                  .map(([skName, totalLv]) => skillBadge({ star: 0, name: skName, lv: totalLv }, true))
+                  .join('')}
+              </div>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="rounded-2xl border ${
+            isReference
+              ? 'border-slate-800/70 bg-slate-900/40 opacity-85'
+              : selEl
+              ? 'border-sky-500/50 glass-card shadow-lg'
+              : 'border-slate-800/90 glass-card'
+          } p-4 sm:p-5 space-y-4">
+            <!-- Header -->
+            <div class="flex flex-col gap-2.5 border-b border-slate-800/80 pb-3.5 sm:flex-row sm:items-start sm:justify-between">
+              <div class="space-y-1.5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h4 class="text-base font-bold text-slate-50">${entry.name}</h4>
+                  <span class="rounded-md border px-2 py-0.5 text-[10px] font-bold ${
+                    entry.tier === '핵심'
+                      ? 'border-sky-500/40 bg-sky-500/15 text-sky-300'
+                      : 'border-amber-500/40 bg-amber-500/15 text-amber-300'
+                  }">${entry.tier} 세트</span>
+                  ${
+                    selEl && !isReference
+                      ? `<span class="rounded-md border border-emerald-500/40 bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-300">${selEl} 4부위 완비</span>`
+                      : ''
+                  }
+                  ${
+                    isReference
+                      ? `<span class="rounded-md border border-slate-700 bg-slate-800 px-2 py-0.5 text-[10px] text-slate-400">참고 세트 (${selEl} 장신구 없음)</span>`
+                      : ''
+                  }
+                </div>
+                <p class="text-xs text-slate-300 leading-relaxed">${entry.reason}</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-1 shrink-0">
+                <span class="text-[11px] text-slate-500 mr-1">지원 속성</span>
+                ${entry.supportedEls.map((el) => elBadge(el)).join('')}
+              </div>
+            </div>
+
+            <!-- 2pc / 4pc Effects -->
+            <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 text-xs">
+              <div class="rounded-xl border border-sky-500/20 bg-sky-500/5 p-3">
+                <span class="inline-block rounded bg-sky-500/20 px-1.5 py-0.5 text-[10px] font-bold text-sky-300 mb-1">2세트 효과</span>
+                <p class="text-slate-200 leading-relaxed">${entry.setInfo.set2}</p>
+              </div>
+              <div class="rounded-xl border border-amber-500/20 bg-amber-500/5 p-3">
+                <span class="inline-block rounded bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-bold text-amber-300 mb-1">4세트 효과</span>
+                <p class="text-slate-200 leading-relaxed">${entry.setInfo.set4}</p>
+              </div>
+            </div>
+
+            <!-- Highlighted 4-Piece Full Setup when Element Selected -->
+            ${
+              fullSetItems.length > 0
+                ? `
+              <div class="rounded-xl border border-emerald-500/30 bg-emerald-500/[0.06] p-3.5">
+                <div class="mb-2.5 flex items-center gap-1.5 text-xs font-bold text-emerald-300">
+                  <i data-lucide="sparkles" class="h-3.5 w-3.5"></i>
+                  <span>${selEl} 속성 ${role.id} 추천 4부위 풀세팅 조합</span>
+                </div>
+                <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
+                  ${fullSetItems
+                    .map(
+                      (e) => `
+                    <button type="button" data-equip-modal="${e.id}" class="rounded-xl border border-slate-700/80 bg-slate-900/95 p-3 text-left transition hover:border-sky-400 hover:bg-slate-800/90">
+                      <div class="flex items-center justify-between gap-1">
+                        <span class="text-[10px] font-semibold text-slate-400">${e.slot} · ${e.subtype}</span>
+                        ${elBadge(e.element)}
+                      </div>
+                      <div class="mt-1.5 text-xs font-bold text-slate-100">${e.name}</div>
+                      <div class="mt-1 text-[11px] font-medium text-sky-300">${e.stat2 !== '없음' ? e.stat2 : e.stat1}</div>
+                    </button>
+                  `
+                    )
+                    .join('')}
+                </div>
+                ${comboSkillSummary}
+              </div>
+            `
+                : `
+              <!-- Standard 4-Slot Chips -->
+              <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+                ${slotsOrder
+                  .map((slot) => {
+                    const slotItems = entry.items.filter((e) => e.slot === slot);
+                    return `
+                      <div class="rounded-xl border border-slate-800/80 bg-slate-950/60 p-3">
+                        <div class="mb-2 flex items-center justify-between text-[11px] font-semibold text-slate-400">
+                          <span>${slot}</span>
+                          <span class="tabular-nums text-slate-500">${slotItems.length}</span>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5">
+                          ${slotItems
+                            .map(
+                              (e) => `
+                            <button type="button" data-equip-modal="${e.id}" class="inline-flex items-center gap-1 rounded-lg border border-slate-800 bg-slate-900 px-2 py-1 text-[11px] text-slate-200 transition hover:border-sky-500/60 hover:text-sky-300">
+                              <span>${e.name}</span>
+                              ${e.element !== '공용' ? `<span class="text-[10px] opacity-70">(${e.element})</span>` : ''}
+                            </button>
+                          `
+                            )
+                            .join('')}
+                        </div>
+                      </div>
+                    `;
+                  })
+                  .join('')}
+              </div>
+            `
+            }
+          </div>
+        `;
+      }
+
+      function renderWeaponCard(w, highlight = false) {
+        const st = ELEMENT_STYLES[w.element] || ELEMENT_STYLES['공용'];
+        return `
+          <div data-equip-modal="${w.id}" class="cursor-pointer rounded-2xl border border-l-[3px] ${st.borderLeft} p-4 transition ${
+            highlight
+              ? 'border-sky-500/60 bg-sky-500/10 shadow-md hover:border-sky-400'
+              : 'border-slate-800/90 glass-card hover:border-slate-600'
+          }">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-sm font-bold text-slate-100">${w.name}</span>
+                  ${highlight ? `<span class="rounded-md bg-sky-500/25 px-1.5 py-0.5 text-[10px] font-bold text-sky-300">속성 일치</span>` : ''}
+                </div>
+                <div class="mt-1.5 flex items-center gap-1.5 text-[11px] text-slate-400">
+                  <span class="rounded-md bg-slate-800 px-1.5 py-0.5 text-slate-300">${w.subtype}</span>
+                  ${elBadge(w.element)}
+                </div>
+              </div>
+            </div>
+            <div class="mt-3 flex flex-wrap gap-1.5 text-[11px]">
+              <span class="rounded-md bg-slate-950/90 px-2 py-1 text-slate-300">${w.stat1}</span>
+              <span class="rounded-md bg-slate-950/90 px-2 py-1 font-medium text-sky-300">${w.stat2}</span>
+            </div>
+            <div class="mt-2.5 flex flex-wrap gap-1">
+              ${w.skills.map((sk) => skillBadge(sk, true)).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      container.innerHTML = `
+        <!-- Role Banner -->
+        <div class="glass-card rounded-2xl border border-slate-800/90 p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              ${roleBadge(role.id)}
+              <h2 class="text-base font-bold text-slate-50">${role.id} 추천 세팅 가이드</h2>
+              ${selEl ? elBadge(selEl) : ''}
+            </div>
+            <button type="button" data-jump-equip-role="${role.id}" class="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-800/80 px-2.5 py-1.5 text-[11px] font-medium text-slate-200 transition hover:border-sky-500/50 hover:text-sky-300">
+              <span>도감에서 ${role.id} 장비 전체 보기</span>
+              <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
+            </button>
+          </div>
+          <p class="mt-2 text-xs text-slate-400 leading-relaxed">${role.desc}</p>
+        </div>
+
+        <!-- Recommended Sets -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between px-1">
+            <h3 class="text-sm font-bold text-slate-200">
+              추천 세트 장비 ${selEl ? `(${selEl} 속성 매칭 ${primarySets.length}세트)` : `(${primarySets.length}세트)`}
+            </h3>
+          </div>
+          ${
+            primarySets.length > 0
+              ? primarySets.map((s) => renderSetCard(s, false)).join('')
+              : `<div class="rounded-2xl border border-slate-800 bg-slate-900/50 p-4 text-xs text-slate-400">
+                  선택한 <strong class="text-slate-200">${selEl}</strong> 속성 전용 장신구를 보유한 ${role.id} 추천 세트가 없습니다. 아래 참고 세트의 공용(상의/하의) 파츠 또는 타 속성 세트를 확인해 보세요.
+                </div>`
+          }
+          ${
+            referenceSets.length > 0
+              ? `
+            <div class="pt-2 space-y-3">
+              <h4 class="text-xs font-semibold text-slate-400 px-1">참고 세트 (${selEl} 속성 장신구 없음)</h4>
+              ${referenceSets.map((s) => renderSetCard(s, true)).join('')}
+            </div>
+          `
+              : ''
+          }
+        </div>
+
+        <!-- Recommended Weapons -->
+        <div class="space-y-3">
+          <h3 class="text-sm font-bold text-slate-200 px-1">추천 무기 (${roleWeapons.length}종)</h3>
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            ${matchedWeapons.map((w) => renderWeaponCard(w, Boolean(selEl))).join('')}
+            ${otherWeapons.map((w) => renderWeaponCard(w, false)).join('')}
+          </div>
+        </div>
+
+        <!-- Recommended Core Skills -->
+        <div class="glass-card rounded-2xl border border-slate-800/90 p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-bold text-slate-200">핵심 추천 장비 스킬</h3>
+            <span class="text-[11px] text-slate-400">스킬 클릭 시 전 레벨 수치표 및 보유 장비 역추적</span>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            ${role.skills
+              .map((skName) => {
+                const info = SKILL_MAP[skName];
+                const grade = info ? info.grade : 'blue';
+                return `<button type="button" data-skill-modal="${skName}" class="rounded-xl border px-3 py-1.5 text-xs font-semibold transition ${GRADE_STYLES[grade]}">
+                  ${skName} <span class="ml-1 font-normal opacity-80">· ${info ? info.summary : ''}</span>
+                </button>`;
+              })
+              .join('')}
+          </div>
+        </div>
+      `;
+      refreshIcons();
+    }
+
+    // =========================================================================
+    // 5. TAB 2: EQUIPMENT CODEX RENDERING
+    // =========================================================================
+
+    function getFilteredEquipment() {
+      const q = state.search.trim().toLowerCase();
+      let list = EQUIPMENT.filter((e) => {
+        if (state.role && !e.roles.includes(state.role)) return false;
+        if (state.slot && e.slot !== state.slot) return false;
+        if (state.element && e.element !== state.element) return false;
+        if (state.set && e.set !== state.set) return false;
+        if (state.stat && e.stat1 !== state.stat && e.stat2 !== state.stat) return false;
+        if (state.selectedSkills.size > 0) {
+          const eqSkillNames = new Set(e.skills.map((sk) => sk.name));
+          for (const reqSkill of state.selectedSkills) {
+            if (!eqSkillNames.has(reqSkill)) return false;
+          }
+        }
+        if (q) {
+          const hay = [
+            e.name,
+            e.slot,
+            e.subtype,
+            e.element,
+            e.set,
+            e.stat1,
+            e.stat2,
+            ...e.roles,
+            ...e.skills.map((s) => s.name),
+          ]
+            .join(' ')
+            .toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (state.sortBy === 'name') {
+        list = [...list].sort((a, b) => a.name.localeCompare(b.name, 'ko'));
+      } else if (state.sortBy === 'set') {
+        list = [...list].sort((a, b) => a.set.localeCompare(b.set, 'ko') || a.id - b.id);
+      } else if (state.sortBy === 'skills') {
+        list = [...list].sort((a, b) => b.skills.length - a.skills.length || a.id - b.id);
+      }
+      return list;
+    }
+
+    function renderActiveFilterPills() {
+      const pills = [];
+      if (state.role) pills.push({ key: 'role', label: `타입: ${state.role}` });
+      if (state.slot) pills.push({ key: 'slot', label: `부위: ${state.slot}` });
+      if (state.element) pills.push({ key: 'element', label: `속성: ${state.element}` });
+      if (state.set) pills.push({ key: 'set', label: `세트: ${state.set}` });
+      if (state.stat) pills.push({ key: 'stat', label: `주옵션: ${state.stat}` });
+      state.selectedSkills.forEach((sk) => pills.push({ key: 'skill', val: sk, label: `스킬: ${sk}` }));
+
+      const container = document.getElementById('active-filter-pills');
+      container.innerHTML = pills
+        .map(
+          (p) => `
+          <button type="button" data-remove-filter="${p.key}" data-remove-val="${p.val || ''}" class="inline-flex items-center gap-1 rounded-full border border-sky-500/35 bg-sky-500/15 px-2.5 py-0.5 text-[11px] font-medium text-sky-200 transition hover:bg-sky-500/25">
+            <span>${p.label}</span>
+            <i data-lucide="x" class="h-3 w-3"></i>
+          </button>
+        `
+        )
+        .join('');
+    }
+
+    function renderEquipment() {
+      const list = getFilteredEquipment();
+      document.getElementById('equip-count').textContent = list.length;
+      document.getElementById('equip-search-clear').classList.toggle('hidden', state.search === '');
+      renderActiveFilterPills();
+
+      const container = document.getElementById('equip-list-container');
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="glass-card rounded-2xl border border-slate-800 py-14 text-center space-y-2">
+            <p class="text-sm font-medium text-slate-300">조건에 일치하는 장비가 없습니다.</p>
+            <p class="text-xs text-slate-500">필터를 조정하거나 초기화 버튼을 눌러 전체 장비를 확인해 보세요.</p>
+          </div>
+        `;
+        refreshIcons();
+        return;
+      }
+
+      if (state.viewMode === 'card') {
+        container.innerHTML = `
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            ${list
+              .map((e) => {
+                const st = ELEMENT_STYLES[e.element] || ELEMENT_STYLES['공용'];
+                return `
+              <article data-equip-modal="${e.id}" class="group cursor-pointer rounded-2xl border border-slate-800/90 border-l-[3px] ${st.borderLeft} glass-card p-4 transition hover:-translate-y-0.5 hover:border-sky-500/50 hover:shadow-lg">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="min-w-0">
+                    <h3 class="truncate text-sm font-bold text-slate-100 group-hover:text-sky-300 transition">${e.name}</h3>
+                    <div class="mt-1.5 flex flex-wrap items-center gap-1.5 text-[11px] text-slate-400">
+                      <span class="rounded-md bg-slate-800/90 px-1.5 py-0.5 text-slate-300">${e.slot} · ${e.subtype}</span>
+                      ${elBadge(e.element)}
+                      ${
+                        e.set !== '없음'
+                          ? `<span class="rounded-md border border-slate-700/80 bg-slate-800/60 px-1.5 py-0.5 text-slate-300">${e.set}</span>`
+                          : `<span class="rounded-md border border-slate-800 bg-slate-950 px-1.5 py-0.5 text-slate-500">세트 없음</span>`
+                      }
+                    </div>
+                  </div>
+                  <div class="flex flex-wrap justify-end gap-1 shrink-0">
+                    ${e.roles.map((r) => roleBadge(r)).join('')}
+                  </div>
+                </div>
+
+                <!-- Main Stats -->
+                <div class="mt-3 flex flex-wrap gap-1.5 border-y border-slate-800/80 py-2.5 text-xs">
+                  <span class="rounded-md bg-slate-950/90 px-2 py-0.5 text-slate-200">${e.stat1}</span>
+                  ${e.stat2 !== '없음' ? `<span class="rounded-md bg-slate-950/90 px-2 py-0.5 font-medium text-sky-300">${e.stat2}</span>` : ''}
+                </div>
+
+                <!-- Skills -->
+                <div class="mt-2.5 flex flex-wrap gap-1.5">
+                  ${e.skills.map((sk) => skillBadge(sk, true)).join('')}
+                </div>
+              </article>
+            `;
+              })
+              .join('')}
+          </div>
+        `;
+      } else {
+        container.innerHTML = `
+          <div class="overflow-x-auto rounded-2xl border border-slate-800/90 glass-card">
+            <table class="w-full min-w-[880px] border-collapse text-left text-xs">
+              <thead>
+                <tr class="border-b border-slate-800 bg-slate-950/90 text-[11px] font-semibold text-slate-400">
+                  <th class="px-3.5 py-3">장비명</th>
+                  <th class="px-3.5 py-3">추천 타입</th>
+                  <th class="px-3.5 py-3">부위/유형</th>
+                  <th class="px-3.5 py-3">속성</th>
+                  <th class="px-3.5 py-3">세트</th>
+                  <th class="px-3.5 py-3">주옵션</th>
+                  <th class="px-3.5 py-3">장비 스킬 (성급 해금)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800/70">
+                ${list
+                  .map(
+                    (e) => `
+                  <tr data-equip-modal="${e.id}" class="cursor-pointer transition hover:bg-slate-800/50">
+                    <td class="px-3.5 py-2.5 font-semibold text-slate-100 whitespace-nowrap">${e.name}</td>
+                    <td class="px-3.5 py-2.5 whitespace-nowrap">
+                      <div class="flex flex-wrap gap-1">${e.roles.map((r) => roleBadge(r)).join('')}</div>
+                    </td>
+                    <td class="px-3.5 py-2.5 text-slate-300 whitespace-nowrap">${e.slot} <span class="text-slate-500">(${e.subtype})</span></td>
+                    <td class="px-3.5 py-2.5 whitespace-nowrap">${elBadge(e.element)}</td>
+                    <td class="px-3.5 py-2.5 whitespace-nowrap text-slate-300">${e.set === '없음' ? '<span class="text-slate-600">-</span>' : e.set}</td>
+                    <td class="px-3.5 py-2.5 text-slate-200 whitespace-nowrap">
+                      <div>${e.stat1}</div>
+                      ${e.stat2 !== '없음' ? `<div class="text-sky-300">${e.stat2}</div>` : ''}
+                    </td>
+                    <td class="px-3.5 py-2.5">
+                      <div class="flex flex-wrap gap-1">${e.skills.map((sk) => skillBadge(sk, true)).join('')}</div>
+                    </td>
+                  </tr>
+                `
+                  )
+                  .join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+      refreshIcons();
+    }
+
+    // =========================================================================
+    // 6. TAB 3: SETS & WEAPONS SUMMARY RENDERING
+    // =========================================================================
+
+    function renderSetsTab() {
+      // Role Filter Buttons
+      const roleFilterEl = document.getElementById('sets-role-filter');
+      const roleOptions = ['', ...ROLES.map((r) => r.id)];
+      roleFilterEl.innerHTML = roleOptions
+        .map((r) => {
+          const active = state.setsRoleFilter === r;
+          return `<button type="button" data-sets-role="${r}" class="rounded-lg border px-2.5 py-1 text-xs transition ${
+            active
+              ? 'border-sky-400 bg-sky-500/20 font-semibold text-sky-300'
+              : 'border-slate-800 bg-slate-950 text-slate-400 hover:border-slate-600 hover:text-slate-200'
+          }">${r || '전체'}</button>`;
+        })
+        .join('');
+
+      const visibleSets = SETS.filter((s) => {
+        if (!state.setsRoleFilter) return true;
+        return s.roles.includes(state.setsRoleFilter) || s.compatRoles.includes(state.setsRoleFilter);
+      });
+
+      // Jump Chips
+      const jumpEl = document.getElementById('sets-jump-chips');
+      jumpEl.innerHTML =
+        visibleSets
+          .map(
+            (s, i) => `
+          <button type="button" data-scroll-to="set-card-${i}" class="rounded-lg border border-slate-800 bg-slate-950/90 px-2.5 py-1 text-[11px] font-medium text-slate-300 transition hover:border-sky-500/50 hover:text-sky-300">
+            ${s.name}
+          </button>
+        `
+          )
+          .join('') +
+        `<button type="button" data-scroll-to="section-weapons-summary" class="rounded-lg border border-sky-500/30 bg-sky-500/10 px-2.5 py-1 text-[11px] font-semibold text-sky-300 transition hover:bg-sky-500/20">무기 16종 표 ↓</button>`;
+
+      const slotsOrder = ['상의', '하의', '머리·목', '손'];
+      const setsHtml = visibleSets
+        .map((s, idx) => {
+          const items = EQUIPMENT.filter((e) => e.set === s.name);
+          const supportedEls = Array.from(new Set(items.filter((e) => e.element !== '공용').map((e) => e.element)));
+          return `
+            <div id="set-card-${idx}" class="scroll-mt-32 glass-card rounded-2xl border border-slate-800/90 p-4 sm:p-5 space-y-4">
+              <div class="flex flex-col gap-2.5 border-b border-slate-800/80 pb-3.5 md:flex-row md:items-start md:justify-between">
+                <div class="space-y-1.5">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h3 class="text-base font-bold text-slate-50">${s.name}</h3>
+                    <span class="rounded-md bg-slate-800 px-2 py-0.5 text-xs font-semibold text-sky-400 tabular-nums">${items.length}종</span>
+                    ${s.roles.map((r) => roleBadge(r, false)).join('')}
+                    ${s.compatRoles.map((r) => roleBadge(r, true)).join('')}
+                  </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-1 shrink-0">
+                  <span class="text-[11px] text-slate-500 mr-1">지원 속성</span>
+                  ${supportedEls.map((el) => elBadge(el)).join('')}
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 text-xs">
+                <div class="rounded-xl border border-sky-500/20 bg-sky-500/5 p-3">
+                  <span class="inline-block rounded bg-sky-500/20 px-1.5 py-0.5 text-[10px] font-bold text-sky-300 mb-1">2세트 효과</span>
+                  <p class="text-slate-200 leading-relaxed">${s.set2}</p>
+                </div>
+                <div class="rounded-xl border border-amber-500/20 bg-amber-500/5 p-3">
+                  <span class="inline-block rounded bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-bold text-amber-300 mb-1">4세트 효과</span>
+                  <p class="text-slate-200 leading-relaxed">${s.set4}</p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-4">
+                ${slotsOrder
+                  .map((slot) => {
+                    const slotItems = items.filter((e) => e.slot === slot);
+                    return `
+                      <div class="rounded-xl border border-slate-800/80 bg-slate-950/60 p-3">
+                        <div class="mb-2 flex items-center justify-between text-[11px] font-semibold text-slate-400">
+                          <span>${slot}</span>
+                          <span class="tabular-nums">${slotItems.length}종</span>
+                        </div>
+                        <div class="space-y-2">
+                          ${slotItems
+                            .map(
+                              (e) => `
+                            <div data-equip-modal="${e.id}" class="cursor-pointer rounded-xl border border-slate-800 bg-slate-900/90 p-2.5 transition hover:border-sky-500/50 hover:bg-slate-800/80">
+                              <div class="flex items-center justify-between gap-1">
+                                <span class="text-xs font-semibold text-slate-100 truncate">${e.name}</span>
+                                ${elBadge(e.element)}
+                              </div>
+                              <div class="mt-1 text-[11px] font-medium text-sky-300">
+                                ${e.stat2 !== '없음' ? e.stat2 : e.stat1}
+                              </div>
+                              <div class="mt-1.5 flex flex-wrap gap-1">
+                                ${e.skills.map((sk) => skillBadge(sk, true)).join('')}
+                              </div>
+                            </div>
+                          `
+                            )
+                            .join('')}
+                        </div>
+                      </div>
+                    `;
+                  })
+                  .join('')}
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+      document.getElementById('sets-detail-container').innerHTML = setsHtml;
+
+      // Weapon 16 Summary Table
+      const weapons = EQUIPMENT.filter((e) => e.slot === '무기');
+      document.getElementById('weapon-summary-container').innerHTML = `
+        <table class="w-full min-w-[760px] border-collapse text-left text-xs">
+          <thead>
+            <tr class="border-b border-slate-800 bg-slate-950/80 text-[11px] font-semibold text-slate-400">
+              <th class="px-3.5 py-2.5">무기명</th>
+              <th class="px-3.5 py-2.5">유형</th>
+              <th class="px-3.5 py-2.5">속성</th>
+              <th class="px-3.5 py-2.5">주옵션</th>
+              <th class="px-3.5 py-2.5">추천 타입</th>
+              <th class="px-3.5 py-2.5">장비 스킬</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-800/70">
+            ${weapons
+              .map(
+                (w) => `
+              <tr data-equip-modal="${w.id}" class="cursor-pointer transition hover:bg-slate-800/50">
+                <td class="px-3.5 py-2.5 font-semibold text-slate-100 whitespace-nowrap">${w.name}</td>
+                <td class="px-3.5 py-2.5 text-slate-300 whitespace-nowrap">${w.subtype}</td>
+                <td class="px-3.5 py-2.5 whitespace-nowrap">${elBadge(w.element)}</td>
+                <td class="px-3.5 py-2.5 whitespace-nowrap">
+                  <span class="text-slate-300">${w.stat1}</span> · <span class="text-sky-300">${w.stat2}</span>
+                </td>
+                <td class="px-3.5 py-2.5 whitespace-nowrap">
+                  <div class="flex flex-wrap gap-1">${w.roles.map((r) => roleBadge(r)).join('')}</div>
+                </td>
+                <td class="px-3.5 py-2.5">
+                  <div class="flex flex-wrap gap-1">${w.skills.map((sk) => skillBadge(sk, true)).join('')}</div>
+                </td>
+              </tr>
+            `
+              )
+              .join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    // =========================================================================
+    // 7. TAB 4: SKILLS CODEX RENDERING
+    // =========================================================================
+
+    function renderSkillsTab() {
+      const q = state.skillSearch.trim().toLowerCase();
+      const filtered = SKILLS.filter((s) => {
+        if (state.skillGrade && s.grade !== state.skillGrade) return false;
+        if (q) {
+          const hay = [s.name, s.summary, ...s.levels].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const container = document.getElementById('skills-list-container');
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="col-span-full glass-card rounded-2xl border border-slate-800 py-12 text-center text-sm text-slate-400">일치하는 장비 스킬이 없습니다.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered
+        .map((s) => {
+          const owners = SKILL_OWNERS[s.name] || [];
+          const maxLv = s.levels.length;
+          const borderAccent =
+            s.grade === 'gold'
+              ? 'border-t-2 border-t-amber-400/70'
+              : s.grade === 'purple'
+              ? 'border-t-2 border-t-purple-400/60'
+              : 'border-t-2 border-t-sky-400/50';
+          return `
+            <div class="glass-card rounded-2xl border border-slate-800/90 ${borderAccent} p-4 flex flex-col justify-between space-y-3.5">
+              <div>
+                <div class="flex items-start justify-between gap-2 border-b border-slate-800/80 pb-3">
+                  <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                      ${gradeBadge(s.grade)}
+                      <h3 class="text-sm font-bold text-slate-50">${s.name}</h3>
+                      <span class="rounded bg-slate-800 px-1.5 py-0.5 text-[10px] font-semibold text-slate-400 tabular-nums">Max Lv.${maxLv}</span>
+                      ${s.hasLv10Bonus ? `<span class="rounded bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-amber-300">Lv.10 추가효과</span>` : ''}
+                    </div>
+                    <p class="mt-1.5 text-xs text-slate-400">${s.summary}</p>
+                  </div>
+                  <button type="button" data-skill-modal="${s.name}" class="shrink-0 rounded-lg border border-slate-700 bg-slate-800/90 px-2.5 py-1.5 text-[11px] font-medium text-slate-200 transition hover:border-sky-500/50 hover:text-sky-300">
+                    역추적 (${owners.length})
+                  </button>
+                </div>
+
+                <!-- Level Table -->
+                <div class="mt-3 max-h-60 overflow-y-auto rounded-xl border border-slate-800/80 bg-slate-950/75">
+                  <table class="w-full border-collapse text-left text-xs">
+                    <tbody class="divide-y divide-slate-800/60">
+                      ${s.levels
+                        .map((eff, i) => {
+                          const lv = i + 1;
+                          const isBonus = s.hasLv10Bonus && lv === 10;
+                          const isMax = lv === maxLv;
+                          return `
+                            <tr class="${isBonus ? 'bg-amber-500/10' : isMax ? 'bg-sky-500/5' : ''}">
+                              <td class="w-14 px-3 py-1.5 font-mono font-semibold tabular-nums ${isBonus ? 'text-amber-300' : isMax ? 'text-sky-300' : 'text-slate-400'}">Lv.${lv}</td>
+                              <td class="px-3 py-1.5 ${isBonus ? 'text-amber-200 font-medium' : 'text-slate-200'}">
+                                ${isBonus ? '<span class="mr-1.5 rounded bg-amber-500/20 px-1 py-0.5 text-[10px] font-bold text-amber-300">Lv.10</span>' : ''}${eff}
+                              </td>
+                            </tr>
+                          `;
+                        })
+                        .join('')}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Quick Owner Preview -->
+              <div class="border-t border-slate-800/80 pt-3">
+                <div class="mb-2 flex items-center justify-between text-[11px] font-semibold text-slate-400">
+                  <span>보유 장비 (${owners.length}종)</span>
+                  <button type="button" data-jump-equip-skill="${s.name}" class="font-medium text-sky-400 hover:text-sky-300">도감에서 필터링 →</button>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  ${owners
+                    .slice(0, 8)
+                    .map(
+                      (o) => `
+                    <button type="button" data-equip-modal="${o.equip.id}" class="inline-flex items-center gap-1 rounded-lg border border-slate-800 bg-slate-950 px-2 py-1 text-[11px] text-slate-300 transition hover:border-sky-500/50 hover:text-sky-300">
+                      <span>${o.equip.name}</span>
+                      <span class="text-[10px] text-slate-500 tabular-nums">${o.star > 0 ? `◇${o.star}` : '기본'} Lv.${o.lv}</span>
+                    </button>
+                  `
+                    )
+                    .join('')}
+                  ${
+                    owners.length > 8
+                      ? `<button type="button" data-skill-modal="${s.name}" class="rounded-lg border border-slate-700 bg-slate-800 px-2 py-1 text-[11px] font-medium text-sky-300 hover:bg-slate-700">+${owners.length - 8}종 더보기</button>`
+                      : ''
+                  }
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    // =========================================================================
+    // 8. MODALS WITH BACK-NAVIGATION HISTORY
+    // =========================================================================
+
+    function openEquipModal(equipId, pushHistory = true) {
+      const e = EQUIP_MAP[equipId];
+      if (!e) return;
+
+      if (pushHistory && state.currentModal) {
+        state.modalHistory.push(state.currentModal);
+      }
+      state.currentModal = { type: 'equip', id: equipId };
+
+      document.getElementById('skill-modal').classList.add('hidden');
+      document.getElementById('skill-modal').classList.remove('flex');
+
+      const backBtn = document.getElementById('equip-modal-back');
+      backBtn.classList.toggle('hidden', state.modalHistory.length === 0);
+
+      const setInfo = e.set !== '없음' ? SET_MAP[e.set] : null;
+      document.getElementById('equip-modal-header').innerHTML = `
+        <h2 class="text-base font-bold text-slate-50">${e.name}</h2>
+        <span class="rounded-md bg-slate-800 px-2 py-0.5 text-xs text-slate-300">${e.slot} · ${e.subtype}</span>
+        ${elBadge(e.element)}
+        ${e.roles.map((r) => roleBadge(r)).join('')}
+      `;
+
+      document.getElementById('equip-modal-body').innerHTML = `
+        <!-- Main Stats -->
+        <div class="rounded-xl border border-slate-800 bg-slate-950/75 p-4">
+          <div class="mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">주옵션 (등급별 수치 변동)</div>
+          <div class="flex flex-wrap gap-2 text-sm font-semibold">
+            <span class="rounded-lg border border-slate-800 bg-slate-900 px-3 py-1.5 text-slate-100">${e.stat1}</span>
+            ${e.stat2 !== '없음' ? `<span class="rounded-lg border border-sky-500/30 bg-sky-500/10 px-3 py-1.5 text-sky-300">${e.stat2}</span>` : ''}
+          </div>
+        </div>
+
+        <!-- Set Effect -->
+        <div class="rounded-xl border border-slate-800 bg-slate-950/75 p-4">
+          <div class="mb-2 flex items-center justify-between">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">세트 효과</span>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold ${setInfo ? 'text-sky-300' : 'text-slate-500'}">${e.set}</span>
+              ${
+                setInfo
+                  ? `<button type="button" data-jump-equip-set="${e.set}" class="rounded-md border border-slate-700 bg-slate-800 px-2 py-0.5 text-[11px] text-slate-300 hover:border-sky-500/50 hover:text-sky-300">같은 세트 보기</button>`
+                  : ''
+              }
+            </div>
+          </div>
+          ${
+            setInfo
+              ? `
+            <div class="space-y-1.5 text-xs leading-relaxed">
+              <div><span class="font-semibold text-sky-300">2세트:</span> <span class="text-slate-200">${setInfo.set2}</span></div>
+              <div><span class="font-semibold text-amber-300">4세트:</span> <span class="text-slate-200">${setInfo.set4}</span></div>
+            </div>
+          `
+              : `<p class="text-xs text-slate-500">해당 장비는 세트 효과가 없습니다.</p>`
+          }
+        </div>
+
+        <!-- Attached Skills -->
+        <div class="space-y-2.5">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">장착 스킬 및 부여 레벨 효과 (클릭 시 전체 레벨 보기)</div>
+          ${e.skills
+            .map((sk) => {
+              const info = SKILL_MAP[sk.name];
+              const effectAtLv = info && info.levels[sk.lv - 1] ? info.levels[sk.lv - 1] : '';
+              return `
+                <div data-skill-modal="${sk.name}" class="cursor-pointer rounded-xl border border-slate-800 bg-slate-950/75 p-3.5 transition hover:border-sky-500/50 hover:bg-slate-900">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                      ${skillBadge(sk, false)}
+                      <span class="text-[11px] text-slate-400">${sk.star === 0 ? '기본 보유' : `◇${sk.star}성 해금`}</span>
+                    </div>
+                    <span class="text-[11px] font-medium text-sky-400">전체 레벨 →</span>
+                  </div>
+                  <div class="mt-2 text-xs text-slate-200 leading-relaxed">
+                    <span class="font-semibold text-slate-400">Lv.${sk.lv} 효과:</span> ${effectAtLv}
+                  </div>
+                </div>
+              `;
+            })
+            .join('')}
+        </div>
+      `;
+
+      const modal = document.getElementById('equip-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      refreshIcons();
+    }
+
+    function openSkillModal(skillName, pushHistory = true) {
+      const s = SKILL_MAP[skillName];
+      if (!s) return;
+
+      if (pushHistory && state.currentModal) {
+        state.modalHistory.push(state.currentModal);
+      }
+      state.currentModal = { type: 'skill', id: skillName };
+
+      document.getElementById('equip-modal').classList.add('hidden');
+      document.getElementById('equip-modal').classList.remove('flex');
+
+      const backBtn = document.getElementById('skill-modal-back');
+      backBtn.classList.toggle('hidden', state.modalHistory.length === 0);
+
+      const owners = SKILL_OWNERS[skillName] || [];
+
+      document.getElementById('skill-modal-header').innerHTML = `
+        ${gradeBadge(s.grade)}
+        <h2 class="text-base font-bold text-slate-50">${s.name}</h2>
+        <span class="text-xs text-slate-400">${s.summary}</span>
+      `;
+
+      document.getElementById('skill-modal-body').innerHTML = `
+        <!-- Full Level Table -->
+        <div>
+          <div class="mb-2 flex items-center justify-between">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">전체 레벨별 수치 (Lv.1 ~ Lv.${s.levels.length})</span>
+            <button type="button" data-jump-equip-skill="${s.name}" class="rounded-md border border-sky-500/35 bg-sky-500/15 px-2.5 py-1 text-[11px] font-semibold text-sky-300 hover:bg-sky-500/25">
+              장비 도감에서 이 스킬 필터링
+            </button>
+          </div>
+          <div class="overflow-hidden rounded-xl border border-slate-800 bg-slate-950/75">
+            <table class="w-full border-collapse text-left text-xs">
+              <tbody class="divide-y divide-slate-800/70">
+                ${s.levels
+                  .map((eff, i) => {
+                    const lv = i + 1;
+                    const isBonus = s.hasLv10Bonus && lv === 10;
+                    return `
+                      <tr class="${isBonus ? 'bg-amber-500/15' : ''}">
+                        <td class="w-16 px-3 py-2 font-mono font-semibold tabular-nums ${isBonus ? 'text-amber-300' : 'text-slate-400'}">Lv.${lv}</td>
+                        <td class="px-3 py-2 ${isBonus ? 'text-amber-200 font-semibold' : 'text-slate-200'}">
+                          ${isBonus ? '<span class="mr-1.5 rounded bg-amber-500/25 px-1.5 py-0.5 text-[10px] font-bold text-amber-300">Lv.10 추가효과</span>' : ''}${eff}
+                        </td>
+                      </tr>
+                    `;
+                  })
+                  .join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Reverse Lookup: Owners -->
+        <div>
+          <div class="mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">보유 장비 역추적 (${owners.length}종 · 클릭 시 장비 상세)</div>
+          <div class="overflow-x-auto rounded-xl border border-slate-800 bg-slate-950/75">
+            <table class="w-full min-w-[520px] border-collapse text-left text-xs">
+              <thead>
+                <tr class="border-b border-slate-800 bg-slate-900/90 text-[11px] text-slate-400">
+                  <th class="px-3 py-2">장비명</th>
+                  <th class="px-3 py-2">부위</th>
+                  <th class="px-3 py-2">속성</th>
+                  <th class="px-3 py-2">세트</th>
+                  <th class="px-3 py-2">해금 · 레벨</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800/70">
+                ${owners
+                  .map(
+                    (o) => `
+                  <tr data-equip-modal="${o.equip.id}" class="cursor-pointer transition hover:bg-slate-800/60">
+                    <td class="px-3 py-2 font-semibold text-slate-100">${o.equip.name}</td>
+                    <td class="px-3 py-2 text-slate-300">${o.equip.slot}</td>
+                    <td class="px-3 py-2">${elBadge(o.equip.element)}</td>
+                    <td class="px-3 py-2 text-slate-300">${o.equip.set === '없음' ? '<span class="text-slate-600">-</span>' : o.equip.set}</td>
+                    <td class="px-3 py-2 font-semibold text-sky-300 tabular-nums">${o.star === 0 ? '기본' : `◇${o.star}`} · Lv.${o.lv}</td>
+                  </tr>
+                `
+                  )
+                  .join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+
+      const modal = document.getElementById('skill-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      refreshIcons();
+    }
+
+    function modalGoBack() {
+      const prev = state.modalHistory.pop();
+      if (!prev) {
+        closeModals();
+        return;
+      }
+      if (prev.type === 'equip') openEquipModal(prev.id, false);
+      else openSkillModal(prev.id, false);
+    }
+
+    function closeModals() {
+      state.modalHistory = [];
+      state.currentModal = null;
+      ['equip-modal', 'skill-modal'].forEach((id) => {
+        const el = document.getElementById(id);
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      });
+    }
+
+    // =========================================================================
+    // 9. EVENT LISTENERS
+    // =========================================================================
+
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    // Role & Element selection in Recommend tab
+    document.getElementById('role-selector-container').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-select-role]');
+      if (!btn) return;
+      state.activeRole = btn.dataset.selectRole;
+      renderRecommendTab();
+    });
+    document.getElementById('rec-element-chips').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-rec-el]');
+      if (!btn) return;
+      state.recElement = btn.dataset.recEl;
+      renderRecommendTab();
+    });
+    document.getElementById('rec-el-reset').addEventListener('click', () => {
+      state.recElement = '';
+      renderRecommendTab();
+    });
+
+    // Equipment filters & sort
+    document.getElementById('equip-search').addEventListener('input', (e) => {
+      state.search = e.target.value;
+      renderEquipment();
+    });
+    document.getElementById('equip-search-clear').addEventListener('click', () => {
+      state.search = '';
+      document.getElementById('equip-search').value = '';
+      renderEquipment();
+    });
+    document.getElementById('equip-sort').addEventListener('change', (e) => {
+      state.sortBy = e.target.value;
+      renderEquipment();
+    });
+    document.getElementById('filter-role').addEventListener('change', (e) => {
+      state.role = e.target.value;
+      renderEquipment();
+    });
+    document.getElementById('filter-slot').addEventListener('change', (e) => {
+      state.slot = e.target.value;
+      renderEquipment();
+    });
+    document.getElementById('filter-element').addEventListener('change', (e) => {
+      state.element = e.target.value;
+      renderEquipment();
+    });
+    document.getElementById('filter-set').addEventListener('change', (e) => {
+      state.set = e.target.value;
+      renderEquipment();
+    });
+    document.getElementById('filter-stat').addEventListener('change', (e) => {
+      state.stat = e.target.value;
+      renderEquipment();
+    });
+
+    // Toggle skill filter drawer
+    document.getElementById('toggle-skill-filter').addEventListener('click', () => {
+      state.skillFilterOpen = !state.skillFilterOpen;
+      renderSkillFilterChips();
+    });
+
+    // Multi-select skill filter chips
+    document.getElementById('skill-filter-chips').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-filter-skill]');
+      if (!btn) return;
+      const name = btn.dataset.filterSkill;
+      if (state.selectedSkills.has(name)) state.selectedSkills.delete(name);
+      else state.selectedSkills.add(name);
+      renderSkillFilterChips();
+      renderEquipment();
+    });
+
+    // Active filter pill removal
+    document.getElementById('active-filter-pills').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-remove-filter]');
+      if (!btn) return;
+      const key = btn.dataset.removeFilter;
+      if (key === 'role') { state.role = ''; document.getElementById('filter-role').value = ''; }
+      else if (key === 'slot') { state.slot = ''; document.getElementById('filter-slot').value = ''; }
+      else if (key === 'element') { state.element = ''; document.getElementById('filter-element').value = ''; }
+      else if (key === 'set') { state.set = ''; document.getElementById('filter-set').value = ''; }
+      else if (key === 'stat') { state.stat = ''; document.getElementById('filter-stat').value = ''; }
+      else if (key === 'skill') {
+        state.selectedSkills.delete(btn.dataset.removeVal);
+        renderSkillFilterChips();
+      }
+      renderEquipment();
+    });
+
+    function resetEquipFilters() {
+      state.search = '';
+      state.role = '';
+      state.slot = '';
+      state.element = '';
+      state.set = '';
+      state.stat = '';
+      state.sortBy = 'default';
+      state.selectedSkills.clear();
+      document.getElementById('equip-search').value = '';
+      document.getElementById('filter-role').value = '';
+      document.getElementById('filter-slot').value = '';
+      document.getElementById('filter-element').value = '';
+      document.getElementById('filter-set').value = '';
+      document.getElementById('filter-stat').value = '';
+      document.getElementById('equip-sort').value = 'default';
+      renderSkillFilterChips();
+    }
+
+    document.getElementById('equip-reset-btn').addEventListener('click', () => {
+      resetEquipFilters();
+      renderEquipment();
+    });
+
+    // View mode toggle
+    document.getElementById('view-card-btn').addEventListener('click', () => {
+      state.viewMode = 'card';
+      document.getElementById('view-card-btn').className = 'inline-flex items-center gap-1 rounded-lg bg-sky-500/20 px-3 py-1.5 font-semibold text-sky-300 transition';
+      document.getElementById('view-table-btn').className = 'inline-flex items-center gap-1 rounded-lg px-3 py-1.5 font-medium text-slate-400 transition hover:text-slate-200';
+      renderEquipment();
+    });
+    document.getElementById('view-table-btn').addEventListener('click', () => {
+      state.viewMode = 'table';
+      document.getElementById('view-table-btn').className = 'inline-flex items-center gap-1 rounded-lg bg-sky-500/20 px-3 py-1.5 font-semibold text-sky-300 transition';
+      document.getElementById('view-card-btn').className = 'inline-flex items-center gap-1 rounded-lg px-3 py-1.5 font-medium text-slate-400 transition hover:text-slate-200';
+      renderEquipment();
+    });
+
+    // Sets tab role filter & jump
+    document.getElementById('sets-role-filter').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-sets-role]');
+      if (!btn) return;
+      state.setsRoleFilter = btn.dataset.setsRole;
+      renderSetsTab();
+    });
+    document.getElementById('sets-jump-chips').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-scroll-to]');
+      if (!btn) return;
+      const target = document.getElementById(btn.dataset.scrollTo);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    // Skills tab search & grade filter
+    document.getElementById('skill-search').addEventListener('input', (e) => {
+      state.skillSearch = e.target.value;
+      renderSkillsTab();
+    });
+    document.querySelectorAll('.skill-grade-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.skillGrade = btn.dataset.grade;
+        document.querySelectorAll('.skill-grade-btn').forEach((b) => {
+          const active = b.dataset.grade === state.skillGrade;
+          b.className = active
+            ? 'skill-grade-btn inline-flex items-center gap-1.5 rounded-xl border border-sky-500/50 bg-sky-500/20 px-3 py-1.5 font-semibold text-sky-300 transition'
+            : 'skill-grade-btn inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-950 px-3 py-1.5 font-medium text-slate-300 transition hover:border-slate-500';
+        });
+        renderSkillsTab();
+      });
+    });
+
+    // Global delegated clicks (Quick jumps + Modals)
+    document.addEventListener('click', (e) => {
+      const jumpRole = e.target.closest('[data-jump-equip-role]');
+      if (jumpRole) {
+        e.stopPropagation();
+        closeModals();
+        resetEquipFilters();
+        state.role = jumpRole.dataset.jumpEquipRole;
+        document.getElementById('filter-role').value = state.role;
+        switchTab('equip');
+        renderEquipment();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      const jumpSet = e.target.closest('[data-jump-equip-set]');
+      if (jumpSet) {
+        e.stopPropagation();
+        closeModals();
+        resetEquipFilters();
+        state.set = jumpSet.dataset.jumpEquipSet;
+        document.getElementById('filter-set').value = state.set;
+        switchTab('equip');
+        renderEquipment();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      const jumpSkill = e.target.closest('[data-jump-equip-skill]');
+      if (jumpSkill) {
+        e.stopPropagation();
+        closeModals();
+        resetEquipFilters();
+        state.selectedSkills.add(jumpSkill.dataset.jumpEquipSkill);
+        state.skillFilterOpen = true;
+        renderSkillFilterChips();
+        switchTab('equip');
+        renderEquipment();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      const skillTrigger = e.target.closest('[data-skill-modal]');
+      if (skillTrigger) {
+        e.stopPropagation();
+        openSkillModal(skillTrigger.dataset.skillModal, true);
+        return;
+      }
+      const equipTrigger = e.target.closest('[data-equip-modal]');
+      if (equipTrigger) {
+        e.stopPropagation();
+        openEquipModal(Number(equipTrigger.dataset.equipModal), true);
+        return;
+      }
+    });
+
+    // Modal close & back handlers
+    document.getElementById('equip-modal-close').addEventListener('click', closeModals);
+    document.getElementById('skill-modal-close').addEventListener('click', closeModals);
+    document.getElementById('equip-modal-back').addEventListener('click', modalGoBack);
+    document.getElementById('skill-modal-back').addEventListener('click', modalGoBack);
+    ['equip-modal', 'skill-modal'].forEach((id) => {
+      document.getElementById(id).addEventListener('click', (e) => {
+        if (e.target.id === id) closeModals();
+      });
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModals();
+    });
+
+    // Scroll-to-top button
+    const scrollTopBtn = document.getElementById('scroll-top-btn');
+    window.addEventListener('scroll', () => {
+      const show = window.scrollY > 360;
+      scrollTopBtn.classList.toggle('hidden', !show);
+      scrollTopBtn.classList.toggle('flex', show);
+    });
+    scrollTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Boot
+    initFilters();
+    renderRecommendTab();
+    renderEquipment();
+    renderSetsTab();
+    renderSkillsTab();
+    refreshIcons();
+  </script>
+</body>
+</html>
